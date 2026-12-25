@@ -1,0 +1,15 @@
+# Sauvegarde AdventureWorks (200 Mo) : téléchargée par outils/restaurer_adventureworks.ps1
+01_Dataset/brut/
+
+# Copies automatiques et ancien sujet
+sauvegardes/
+Archive_Olist/
+
+# Visual Studio, Python, Office
+.vs/
+bin/
+obj/
+*.user
+*.suo
+__pycache__/
+~$*

@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:dwd="http://schemas.microsoft.com/DataWarehouse/Designer/1.0">
+  <ProductVersion>16.0.0.0</ProductVersion>
+  <SchemaVersion>9.0.1.0</SchemaVersion>
+  <Database>
+    <Name>Ventes_OLAP.database</Name>
+    <FullPath>Ventes_OLAP.database</FullPath>
+  </Database>
+  <DataSources>
+    <ProjectItem>
+      <Name>DS_Ventes_DW.ds</Name>
+      <FullPath>DS_Ventes_DW.ds</FullPath>
+    </ProjectItem>
+  </DataSources>
+  <DataSourceViews>
+    <ProjectItem>
+      <Name>DSV_Ventes.dsv</Name>
+      <FullPath>DSV_Ventes.dsv</FullPath>
+    </ProjectItem>
+  </DataSourceViews>
+  <Cubes>
+    <ProjectItem>
+      <Name>Ventes.cube</Name>
+      <FullPath>Ventes.cube</FullPath>
+      <Dependencies>
+        <ProjectItem>
+          <Name>Ventes.partitions</Name>
+          <FullPath>Ventes.partitions</FullPath>
+        </ProjectItem>
+      </Dependencies>
+    </ProjectItem>
+  </Cubes>
+  <Dimensions>
+    <ProjectItem>
+      <Name>Canal.dim</Name>
+      <FullPath>Canal.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Client.dim</Name>
+      <FullPath>Client.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Commande.dim</Name>
+      <FullPath>Commande.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Date.dim</Name>
+      <FullPath>Date.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Géographie Client.dim</Name>
+      <FullPath>Géographie Client.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Motif Achat.dim</Name>
+      <FullPath>Motif Achat.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Produit.dim</Name>
+      <FullPath>Produit.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Promotion.dim</Name>
+      <FullPath>Promotion.dim</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Vendeur.dim</Name>
+      <FullPath>Vendeur.dim</FullPath>
+    </ProjectItem>
+  </Dimensions>
+  <MiningModels />
+  <Roles>
+    <ProjectItem>
+      <Name>Administrateurs.role</Name>
+      <FullPath>Administrateurs.role</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Lecteurs.role</Name>
+      <FullPath>Lecteurs.role</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Operateurs Traitement.role</Name>
+      <FullPath>Operateurs Traitement.role</FullPath>
+    </ProjectItem>
+    <ProjectItem>
+      <Name>Responsable Europe.role</Name>
+      <FullPath>Responsable Europe.role</FullPath>
+    </ProjectItem>
+  </Roles>
+  <Assemblies />
+  <Miscellaneous />
+  <Configurations>
+    <Configuration>
+      <Name>Development</Name>
+      <Options>
+        <ConnectionMappings />
+        <ConnectionProviderMappings />
+        <ConnectionSecurityMappings />
+        <OutputPath>bin\</OutputPath>
+        <TargetServer>localhost</TargetServer>
+        <TargetDatabase>Ventes_OLAP</TargetDatabase>
+        <TargetServerVersion>Version_16_0</TargetServerVersion>
+        <TargetServerEdition>Developer64</TargetServerEdition>
+        <ProcessingOption>Default</ProcessingOption>
+        <TransactionalDeployment>false</TransactionalDeployment>
+        <DeploymentMode>AllObjects</DeploymentMode>
+      </Options>
+    </Configuration>
+  </Configurations>
+</Project>

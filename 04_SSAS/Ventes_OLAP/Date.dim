@@ -1,0 +1,416 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Dimension xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Date</ID>
+  <Name>Date</Name>
+  <Source xsi:type="DataSourceViewBinding">
+    <DataSourceViewID>DSV_Ventes</DataSourceViewID>
+  </Source>
+  <Type>Time</Type>
+  <Language>1036</Language>
+  <Collation>French_CI_AS</Collation>
+  <UnknownMemberName>Unknown</UnknownMemberName>
+  <Translations>
+    <Translation>
+      <Language>1033</Language>
+      <Caption>Date</Caption>
+    </Translation>
+  </Translations>
+  <Attributes>
+    <Attribute>
+      <ID>Date</ID>
+      <Name>Date</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimDate</TableID>
+            <ColumnID>DateKey</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>20</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dbo_DimDate</TableID>
+          <ColumnID>LibelleDate</ColumnID>
+        </Source>
+      </NameColumn>
+      <Type>Date</Type>
+      <Usage>Key</Usage>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Date</Caption>
+        </Translation>
+      </Translations>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Mois</AttributeID>
+          <RelationshipType>Rigid</RelationshipType>
+          <Name>Mois</Name>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Month</Caption>
+            </Translation>
+          </Translations>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>Jour de Semaine</AttributeID>
+          <RelationshipType>Rigid</RelationshipType>
+          <Name>Jour de Semaine</Name>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Weekday</Caption>
+            </Translation>
+          </Translations>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Mois</ID>
+      <Name>Mois</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimDate</TableID>
+            <ColumnID>MoisCle</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>20</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dbo_DimDate</TableID>
+          <ColumnID>LibelleMois</ColumnID>
+        </Source>
+      </NameColumn>
+      <Type>Months</Type>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Month</Caption>
+        </Translation>
+      </Translations>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Trimestre</AttributeID>
+          <RelationshipType>Rigid</RelationshipType>
+          <Name>Trimestre</Name>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Quarter</Caption>
+            </Translation>
+          </Translations>
+        </AttributeRelationship>
+        <AttributeRelationship>
+          <AttributeID>Nom du Mois</AttributeID>
+          <RelationshipType>Rigid</RelationshipType>
+          <Name>Nom du Mois</Name>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Month Name</Caption>
+            </Translation>
+          </Translations>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Trimestre</ID>
+      <Name>Trimestre</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimDate</TableID>
+            <ColumnID>TrimestreCle</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>20</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dbo_DimDate</TableID>
+          <ColumnID>LibelleTrimestre</ColumnID>
+        </Source>
+      </NameColumn>
+      <Type>Quarters</Type>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Quarter</Caption>
+        </Translation>
+      </Translations>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Semestre</AttributeID>
+          <RelationshipType>Rigid</RelationshipType>
+          <Name>Semestre</Name>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Half Year</Caption>
+            </Translation>
+          </Translations>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Semestre</ID>
+      <Name>Semestre</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>Integer</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimDate</TableID>
+            <ColumnID>SemestreCle</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>20</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dbo_DimDate</TableID>
+          <ColumnID>LibelleSemestre</ColumnID>
+        </Source>
+      </NameColumn>
+      <Type>HalfYears</Type>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Half Year</Caption>
+        </Translation>
+      </Translations>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Année</AttributeID>
+          <RelationshipType>Rigid</RelationshipType>
+          <Name>Année</Name>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Year</Caption>
+            </Translation>
+          </Translations>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Année</ID>
+      <Name>Année</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>SmallInt</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimDate</TableID>
+            <ColumnID>Annee</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>50</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dbo_DimDate</TableID>
+          <ColumnID>Annee</ColumnID>
+        </Source>
+      </NameColumn>
+      <Type>Years</Type>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Year</Caption>
+        </Translation>
+      </Translations>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Nom du Mois</ID>
+      <Name>Nom du Mois</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>UnsignedTinyInt</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimDate</TableID>
+            <ColumnID>NumMois</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>20</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dbo_DimDate</TableID>
+          <ColumnID>NomMois</ColumnID>
+        </Source>
+      </NameColumn>
+      <Type>MonthOfYear</Type>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Month Name</Caption>
+        </Translation>
+      </Translations>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Jour de Semaine</ID>
+      <Name>Jour de Semaine</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>UnsignedTinyInt</DataType>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimDate</TableID>
+            <ColumnID>NumJourSemaine</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>20</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dbo_DimDate</TableID>
+          <ColumnID>NomJour</ColumnID>
+        </Source>
+      </NameColumn>
+      <Type>DayOfWeek</Type>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Weekday</Caption>
+        </Translation>
+      </Translations>
+      <AttributeRelationships>
+        <AttributeRelationship>
+          <AttributeID>Type de Jour</AttributeID>
+          <RelationshipType>Rigid</RelationshipType>
+          <Name>Type de Jour</Name>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Day Type</Caption>
+            </Translation>
+          </Translations>
+        </AttributeRelationship>
+      </AttributeRelationships>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+    <Attribute>
+      <ID>Type de Jour</ID>
+      <Name>Type de Jour</Name>
+      <KeyColumns>
+        <KeyColumn>
+          <DataType>WChar</DataType>
+          <DataSize>20</DataSize>
+          <Source xsi:type="ColumnBinding">
+            <TableID>dbo_DimDate</TableID>
+            <ColumnID>TypeJour</ColumnID>
+          </Source>
+        </KeyColumn>
+      </KeyColumns>
+      <NameColumn>
+        <DataType>WChar</DataType>
+        <DataSize>20</DataSize>
+        <Source xsi:type="ColumnBinding">
+          <TableID>dbo_DimDate</TableID>
+          <ColumnID>TypeJour</ColumnID>
+        </Source>
+      </NameColumn>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Day Type</Caption>
+        </Translation>
+      </Translations>
+      <OrderBy>Key</OrderBy>
+    </Attribute>
+  </Attributes>
+  <Hierarchies>
+    <Hierarchy>
+      <ID>Calendrier</ID>
+      <Name>Calendrier</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Calendar</Caption>
+        </Translation>
+      </Translations>
+      <Levels>
+        <Level>
+          <ID>Année</ID>
+          <Name>Année</Name>
+          <SourceAttributeID>Année</SourceAttributeID>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Year</Caption>
+            </Translation>
+          </Translations>
+        </Level>
+        <Level>
+          <ID>Semestre</ID>
+          <Name>Semestre</Name>
+          <SourceAttributeID>Semestre</SourceAttributeID>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Half Year</Caption>
+            </Translation>
+          </Translations>
+        </Level>
+        <Level>
+          <ID>Trimestre</ID>
+          <Name>Trimestre</Name>
+          <SourceAttributeID>Trimestre</SourceAttributeID>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Quarter</Caption>
+            </Translation>
+          </Translations>
+        </Level>
+        <Level>
+          <ID>Mois</ID>
+          <Name>Mois</Name>
+          <SourceAttributeID>Mois</SourceAttributeID>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Month</Caption>
+            </Translation>
+          </Translations>
+        </Level>
+        <Level>
+          <ID>Date</ID>
+          <Name>Date</Name>
+          <SourceAttributeID>Date</SourceAttributeID>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Date</Caption>
+            </Translation>
+          </Translations>
+        </Level>
+      </Levels>
+    </Hierarchy>
+  </Hierarchies>
+  <ProactiveCaching>
+    <SilenceInterval>-PT1S</SilenceInterval>
+    <Latency>-PT1S</Latency>
+    <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+    <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+    <Source xsi:type="ProactiveCachingInheritedBinding" />
+  </ProactiveCaching>
+</Dimension>

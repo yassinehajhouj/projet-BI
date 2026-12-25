@@ -1,0 +1,48 @@
+﻿/* Script MDX du cube Ventes - onglet Calculs */
+CALCULATE;
+
+/* 1. Ventes et rentabilité */
+CREATE MEMBER CURRENTCUBE.[Measures].[Nombre de Commandes] AS [Measures].[Commandes Distinctes], FORMAT_STRING = '#,##0', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Clients Actifs] AS [Measures].[Clients Distincts], FORMAT_STRING = '#,##0', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux de Marge] AS IIF([Measures].[CA] = 0, NULL, [Measures].[Marge Brute] / [Measures].[CA]), FORMAT_STRING = '0.0%', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux de Remise] AS IIF([Measures].[Montant Brut] = 0, NULL, [Measures].[Remises] / [Measures].[Montant Brut]), FORMAT_STRING = '0.0%', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Panier Moyen] AS IIF([Measures].[Nombre de Commandes] = 0, NULL, [Measures].[CA] / [Measures].[Nombre de Commandes]), FORMAT_STRING = '#,##0 "USD"', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA par Client] AS IIF([Measures].[Clients Actifs] = 0, NULL, [Measures].[CA] / [Measures].[Clients Actifs]), FORMAT_STRING = '#,##0 "USD"', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Part du CA] AS IIF(([Measures].[CA], ROOT([Produit])) = 0, NULL, [Measures].[CA] / ([Measures].[CA], ROOT([Produit]))), FORMAT_STRING = '0.0%', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA En Ligne] AS ([Measures].[CA], [Canal].[Canal].&[1]), FORMAT_STRING = '#,##0 "USD"', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA Revendeurs] AS ([Measures].[CA], [Canal].[Canal].&[2]), FORMAT_STRING = '#,##0 "USD"', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Part En Ligne] AS IIF(([Measures].[CA], [Canal].[Canal].[All]) = 0, NULL, [Measures].[CA En Ligne] / ([Measures].[CA], [Canal].[Canal].[All])), FORMAT_STRING = '0.0%', VISIBLE = 1;
+
+/* 2. Analyse temporelle
+   Mois comparables : au moins 100 commandes ET 100 000 $ de ventes, dans le mois et dans le même mois de l'année précédente.
+   Mai 2011 ne contient qu'une journée et juin 2014 presque rien : sans cette règle, les croissances seraient fausses.
+   Le jeu est statique, donc calculé une fois et insensible aux filtres du rapport. */
+CREATE STATIC SET CURRENTCUBE.[Mois Comparables] AS
+  FILTER([Date Commande].[Calendrier].[Mois].Members,
+         [Measures].[Nombre de Commandes] >= 100 AND [Measures].[CA] >= 100000
+         AND ([Measures].[Nombre de Commandes], ParallelPeriod([Date Commande].[Calendrier].[Année], 1, [Date Commande].[Calendrier].CurrentMember)) >= 100
+         AND ([Measures].[CA], ParallelPeriod([Date Commande].[Calendrier].[Année], 1, [Date Commande].[Calendrier].CurrentMember)) >= 100000);
+CREATE MEMBER CURRENTCUBE.[Measures].[CA N-1] AS
+  IIF([Date Commande].[Calendrier].CurrentMember.Level.Ordinal > [Date Commande].[Calendrier].[Mois].Ordinal,
+    IIF(COUNT(INTERSECT({ANCESTOR([Date Commande].[Calendrier].CurrentMember, [Date Commande].[Calendrier].[Mois])}, [Mois Comparables])) = 0, NULL,
+        ([Measures].[CA], ParallelPeriod([Date Commande].[Calendrier].[Année], 1, [Date Commande].[Calendrier].CurrentMember))),
+    SUM(INTERSECT(DESCENDANTS([Date Commande].[Calendrier].CurrentMember, [Date Commande].[Calendrier].[Mois]), [Mois Comparables]),
+        ([Measures].[CA], ParallelPeriod([Date Commande].[Calendrier].[Année], 1, [Date Commande].[Calendrier].CurrentMember)))),
+  FORMAT_STRING = '#,##0 "USD"', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA Comparable] AS
+  IIF([Date Commande].[Calendrier].CurrentMember.Level.Ordinal > [Date Commande].[Calendrier].[Mois].Ordinal,
+    IIF(COUNT(INTERSECT({ANCESTOR([Date Commande].[Calendrier].CurrentMember, [Date Commande].[Calendrier].[Mois])}, [Mois Comparables])) = 0, NULL, [Measures].[CA]),
+    SUM(INTERSECT(DESCENDANTS([Date Commande].[Calendrier].CurrentMember, [Date Commande].[Calendrier].[Mois]), [Mois Comparables]), [Measures].[CA])),
+  FORMAT_STRING = '#,##0 "USD"', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Croissance CA] AS IIF([Measures].[CA N-1] = 0, NULL, [Measures].[CA Comparable] / [Measures].[CA N-1] - 1), FORMAT_STRING = '+0.0%;-0.0%;0.0%', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA Cumulé] AS IIF(ISEMPTY([Measures].[CA]), NULL, SUM(PeriodsToDate([Date Commande].[Calendrier].[Année], [Date Commande].[Calendrier].CurrentMember), [Measures].[CA])), FORMAT_STRING = '#,##0 "USD"', VISIBLE = 1;
+
+/* 3. Objectifs. Les quotas des vendeurs viennent d'AdventureWorks ; les trois autres cibles sont des HYPOTHÈSES DU PROJET. */
+CREATE MEMBER CURRENTCUBE.[Measures].[Atteinte Quota] AS IIF([Measures].[Quota] = 0, NULL, [Measures].[Ventes sur Quota] / [Measures].[Quota]), FORMAT_STRING = '0.0%', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Objectif CA] AS IIF([Measures].[CA N-1] = 0, NULL, [Measures].[CA N-1] * 1.10), FORMAT_STRING = '#,##0 "USD"', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Atteinte Objectif CA] AS IIF([Measures].[Objectif CA] = 0, NULL, [Measures].[CA Comparable] / [Measures].[Objectif CA]), FORMAT_STRING = '0.0%', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Objectif Marge] AS 0.12, FORMAT_STRING = '0.0%', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Objectif En Ligne] AS 0.30, FORMAT_STRING = '0.0%', VISIBLE = 1;
+
+/* 4. Jeu nommé (visible dans Excel et le navigateur de cube, pas dans Power BI) */
+CREATE DYNAMIC SET CURRENTCUBE.[Top 10 Produits] AS TOPCOUNT([Produit].[Produit].[Produit].Members, 10, [Measures].[CA]);

@@ -1,0 +1,4 @@
+<Database xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <Name>Ventes_ETL</Name>
+  <ID>Ventes_ETL</ID>
+</Database>

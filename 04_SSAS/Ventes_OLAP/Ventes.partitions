@@ -1,0 +1,116 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Cube xmlns="http://schemas.microsoft.com/analysisservices/2003/engine" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><ID>Ventes</ID><Name>Ventes</Name><MeasureGroups><MeasureGroup><ID>Motifs</ID><Name>Motifs</Name><Partitions>
+        <Partition>
+          <ID>Motifs</ID>
+          <Name>Motifs</Name>
+          <Source xsi:type="DsvTableBinding">
+            <DataSourceViewID>DSV_Ventes</DataSourceViewID>
+            <TableID>dbo_FactMotifs</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <ProactiveCaching>
+            <SilenceInterval>-PT1S</SilenceInterval>
+            <Latency>-PT1S</Latency>
+            <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+            <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+            <Source xsi:type="ProactiveCachingInheritedBinding" />
+          </ProactiveCaching>
+        </Partition>
+      </Partitions>
+      </MeasureGroup><MeasureGroup><ID>Ventes</ID><Name>Ventes</Name><Partitions>
+        <Partition>
+          <ID>Ventes</ID>
+          <Name>Ventes</Name>
+          <Source xsi:type="DsvTableBinding">
+            <DataSourceViewID>DSV_Ventes</DataSourceViewID>
+            <TableID>dbo_FactVentes</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <ProactiveCaching>
+            <SilenceInterval>-PT1S</SilenceInterval>
+            <Latency>-PT1S</Latency>
+            <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+            <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+            <Source xsi:type="ProactiveCachingInheritedBinding" />
+          </ProactiveCaching>
+        </Partition>
+      </Partitions>
+      </MeasureGroup><MeasureGroup><ID>Commandes</ID><Name>Commandes</Name><Partitions>
+        <Partition>
+          <ID>Commandes</ID>
+          <Name>Commandes</Name>
+          <Source xsi:type="DsvTableBinding">
+            <DataSourceViewID>DSV_Ventes</DataSourceViewID>
+            <TableID>dbo_FactCommandes</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <ProactiveCaching>
+            <SilenceInterval>-PT1S</SilenceInterval>
+            <Latency>-PT1S</Latency>
+            <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+            <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+            <Source xsi:type="ProactiveCachingInheritedBinding" />
+          </ProactiveCaching>
+        </Partition>
+      </Partitions>
+      </MeasureGroup><MeasureGroup><ID>Quotas</ID><Name>Quotas</Name><Partitions>
+        <Partition>
+          <ID>Quotas</ID>
+          <Name>Quotas</Name>
+          <Source xsi:type="DsvTableBinding">
+            <DataSourceViewID>DSV_Ventes</DataSourceViewID>
+            <TableID>dbo_FactQuotas</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <ProactiveCaching>
+            <SilenceInterval>-PT1S</SilenceInterval>
+            <Latency>-PT1S</Latency>
+            <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+            <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+            <Source xsi:type="ProactiveCachingInheritedBinding" />
+          </ProactiveCaching>
+        </Partition>
+      </Partitions>
+      </MeasureGroup><MeasureGroup><ID>Comptage Commandes</ID><Name>Comptage Commandes</Name><Partitions>
+        <Partition>
+          <ID>Comptage Commandes</ID>
+          <Name>Comptage Commandes</Name>
+          <Source xsi:type="DsvTableBinding">
+            <DataSourceViewID>DSV_Ventes</DataSourceViewID>
+            <TableID>dbo_FactVentes</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <ProactiveCaching>
+            <SilenceInterval>-PT1S</SilenceInterval>
+            <Latency>-PT1S</Latency>
+            <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+            <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+            <Source xsi:type="ProactiveCachingInheritedBinding" />
+          </ProactiveCaching>
+        </Partition>
+      </Partitions>
+      </MeasureGroup><MeasureGroup><ID>Comptage Clients</ID><Name>Comptage Clients</Name><Partitions>
+        <Partition>
+          <ID>Comptage Clients</ID>
+          <Name>Comptage Clients</Name>
+          <Source xsi:type="DsvTableBinding">
+            <DataSourceViewID>DSV_Ventes</DataSourceViewID>
+            <TableID>dbo_FactVentes</TableID>
+          </Source>
+          <StorageMode>Molap</StorageMode>
+          <ProcessingMode>Regular</ProcessingMode>
+          <ProactiveCaching>
+            <SilenceInterval>-PT1S</SilenceInterval>
+            <Latency>-PT1S</Latency>
+            <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+            <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+            <Source xsi:type="ProactiveCachingInheritedBinding" />
+          </ProactiveCaching>
+        </Partition>
+      </Partitions>
+      </MeasureGroup></MeasureGroups></Cube>

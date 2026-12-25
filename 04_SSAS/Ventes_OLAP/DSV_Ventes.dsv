@@ -1,0 +1,551 @@
+<?xml version="1.0" encoding="utf-8"?>
+<DataSourceView xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:ddl2="http://schemas.microsoft.com/analysisservices/2003/engine/2" xmlns:ddl2_2="http://schemas.microsoft.com/analysisservices/2003/engine/2/2" xmlns:ddl100_100="http://schemas.microsoft.com/analysisservices/2008/engine/100/100" xmlns:ddl200="http://schemas.microsoft.com/analysisservices/2010/engine/200" xmlns:ddl200_200="http://schemas.microsoft.com/analysisservices/2010/engine/200/200" xmlns:ddl300="http://schemas.microsoft.com/analysisservices/2011/engine/300" xmlns:ddl300_300="http://schemas.microsoft.com/analysisservices/2011/engine/300/300" xmlns:ddl400="http://schemas.microsoft.com/analysisservices/2012/engine/400" xmlns:ddl400_400="http://schemas.microsoft.com/analysisservices/2012/engine/400/400" xmlns:ddl500="http://schemas.microsoft.com/analysisservices/2013/engine/500" xmlns:ddl500_500="http://schemas.microsoft.com/analysisservices/2013/engine/500/500" xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>DSV_Ventes</ID>
+  <Name>DSV_Ventes</Name>
+  <DataSourceID>DS_Ventes_DW</DataSourceID>
+  <Schema>
+    <xs:schema id="DSV_Ventes" xmlns="" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata" xmlns:msprop="urn:schemas-microsoft-com:xml-msprop">
+      <xs:element name="DSV_Ventes" msdata:IsDataSet="true" msdata:Locale="fr-FR">
+        <xs:complexType>
+          <xs:choice minOccurs="0" maxOccurs="unbounded">
+            <xs:element name="dbo_DimDate" msprop:DbTableName="DimDate" msprop:FriendlyName="DimDate" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="DateKey" msprop:FriendlyName="DateKey" msprop:DbColumnName="DateKey" type="xs:int" />
+                  <xs:element name="DateComplete" msprop:FriendlyName="DateComplete" msprop:DbColumnName="DateComplete" type="xs:dateTime" />
+                  <xs:element name="LibelleDate" msprop:FriendlyName="LibelleDate" msprop:DbColumnName="LibelleDate">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Annee" msprop:FriendlyName="Annee" msprop:DbColumnName="Annee" type="xs:short" />
+                  <xs:element name="SemestreCle" msprop:FriendlyName="SemestreCle" msprop:DbColumnName="SemestreCle" type="xs:int" />
+                  <xs:element name="LibelleSemestre" msprop:FriendlyName="LibelleSemestre" msprop:DbColumnName="LibelleSemestre">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="TrimestreCle" msprop:FriendlyName="TrimestreCle" msprop:DbColumnName="TrimestreCle" type="xs:int" />
+                  <xs:element name="LibelleTrimestre" msprop:FriendlyName="LibelleTrimestre" msprop:DbColumnName="LibelleTrimestre">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MoisCle" msprop:FriendlyName="MoisCle" msprop:DbColumnName="MoisCle" type="xs:int" />
+                  <xs:element name="LibelleMois" msprop:FriendlyName="LibelleMois" msprop:DbColumnName="LibelleMois">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="NumMois" msprop:FriendlyName="NumMois" msprop:DbColumnName="NumMois" type="xs:unsignedByte" />
+                  <xs:element name="NomMois" msprop:FriendlyName="NomMois" msprop:DbColumnName="NomMois">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="NumJourSemaine" msprop:FriendlyName="NumJourSemaine" msprop:DbColumnName="NumJourSemaine" type="xs:unsignedByte" />
+                  <xs:element name="NomJour" msprop:FriendlyName="NomJour" msprop:DbColumnName="NomJour">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="TypeJour" msprop:FriendlyName="TypeJour" msprop:DbColumnName="TypeJour">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="20" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimGeographie" msprop:DbTableName="DimGeographie" msprop:FriendlyName="DimGeographie" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="GeographieKey" msprop:FriendlyName="GeographieKey" msprop:DbColumnName="GeographieKey" type="xs:int" />
+                  <xs:element name="CodePostal" msprop:FriendlyName="CodePostal" msprop:DbColumnName="CodePostal">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="15" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Ville" msprop:FriendlyName="Ville" msprop:DbColumnName="Ville">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CodeEtat" msprop:FriendlyName="CodeEtat" msprop:DbColumnName="CodeEtat">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="6" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="NomEtat" msprop:FriendlyName="NomEtat" msprop:DbColumnName="NomEtat">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Region" msprop:FriendlyName="Region" msprop:DbColumnName="Region">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Pays" msprop:FriendlyName="Pays" msprop:DbColumnName="Pays">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="PaysEN" msprop:FriendlyName="PaysEN" msprop:DbColumnName="PaysEN">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Zone" msprop:FriendlyName="Zone" msprop:DbColumnName="Zone">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimClient" msprop:DbTableName="DimClient" msprop:FriendlyName="DimClient" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="ClientKey" msprop:FriendlyName="ClientKey" msprop:DbColumnName="ClientKey" type="xs:int" />
+                  <xs:element name="CodeClient" msprop:FriendlyName="CodeClient" msprop:DbColumnName="CodeClient" type="xs:int" />
+                  <xs:element name="LibelleClient" msprop:FriendlyName="LibelleClient" msprop:DbColumnName="LibelleClient">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="150" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="GeographieKey" msprop:FriendlyName="GeographieKey" msprop:DbColumnName="GeographieKey" type="xs:int" />
+                  <xs:element name="TypeClient" msprop:FriendlyName="TypeClient" msprop:DbColumnName="TypeClient">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="NbCommandes" msprop:FriendlyName="NbCommandes" msprop:DbColumnName="NbCommandes" type="xs:int" />
+                  <xs:element name="MontantTotal" msprop:FriendlyName="MontantTotal" msprop:DbColumnName="MontantTotal" type="xs:decimal" />
+                  <xs:element name="Fidelite" msprop:FriendlyName="Fidelite" msprop:DbColumnName="Fidelite">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="SegmentOrdre" msprop:FriendlyName="SegmentOrdre" msprop:DbColumnName="SegmentOrdre" type="xs:unsignedByte" />
+                  <xs:element name="SegmentValeur" msprop:FriendlyName="SegmentValeur" msprop:DbColumnName="SegmentValeur">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimVendeur" msprop:DbTableName="DimVendeur" msprop:FriendlyName="DimVendeur" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="VendeurKey" msprop:FriendlyName="VendeurKey" msprop:DbColumnName="VendeurKey" type="xs:int" />
+                  <xs:element name="CodeVendeur" msprop:FriendlyName="CodeVendeur" msprop:DbColumnName="CodeVendeur" type="xs:int" />
+                  <xs:element name="NomVendeur" msprop:FriendlyName="NomVendeur" msprop:DbColumnName="NomVendeur">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="110" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Fonction" msprop:FriendlyName="Fonction" msprop:DbColumnName="Fonction">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Zone" msprop:FriendlyName="Zone" msprop:DbColumnName="Zone">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimProduit" msprop:DbTableName="DimProduit" msprop:FriendlyName="DimProduit" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="ProduitKey" msprop:FriendlyName="ProduitKey" msprop:DbColumnName="ProduitKey" type="xs:int" />
+                  <xs:element name="CodeProduit" msprop:FriendlyName="CodeProduit" msprop:DbColumnName="CodeProduit" type="xs:int" />
+                  <xs:element name="Reference" msprop:FriendlyName="Reference" msprop:DbColumnName="Reference">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="25" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="NomProduit" msprop:FriendlyName="NomProduit" msprop:DbColumnName="NomProduit">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="SousCategorieCode" msprop:FriendlyName="SousCategorieCode" msprop:DbColumnName="SousCategorieCode" type="xs:int" />
+                  <xs:element name="SousCategorieFR" msprop:FriendlyName="SousCategorieFR" msprop:DbColumnName="SousCategorieFR">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="SousCategorieEN" msprop:FriendlyName="SousCategorieEN" msprop:DbColumnName="SousCategorieEN">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CategorieFR" msprop:FriendlyName="CategorieFR" msprop:DbColumnName="CategorieFR">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CategorieEN" msprop:FriendlyName="CategorieEN" msprop:DbColumnName="CategorieEN">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CouleurFR" msprop:FriendlyName="CouleurFR" msprop:DbColumnName="CouleurFR">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="CouleurEN" msprop:FriendlyName="CouleurEN" msprop:DbColumnName="CouleurEN">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="Gamme" msprop:FriendlyName="Gamme" msprop:DbColumnName="Gamme">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="PrixCatalogue" msprop:FriendlyName="PrixCatalogue" msprop:DbColumnName="PrixCatalogue" type="xs:decimal" />
+                  <xs:element name="TranchePrixOrdre" msprop:FriendlyName="TranchePrixOrdre" msprop:DbColumnName="TranchePrixOrdre" type="xs:unsignedByte" />
+                  <xs:element name="TranchePrix" msprop:FriendlyName="TranchePrix" msprop:DbColumnName="TranchePrix">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimPromotion" msprop:DbTableName="DimPromotion" msprop:FriendlyName="DimPromotion" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="PromotionKey" msprop:FriendlyName="PromotionKey" msprop:DbColumnName="PromotionKey" type="xs:int" />
+                  <xs:element name="LibellePromotion" msprop:FriendlyName="LibellePromotion" msprop:DbColumnName="LibellePromotion">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="100" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="TypePromotion" msprop:FriendlyName="TypePromotion" msprop:DbColumnName="TypePromotion">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="TauxPrevu" msprop:FriendlyName="TauxPrevu" msprop:DbColumnName="TauxPrevu" type="xs:decimal" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimCanal" msprop:DbTableName="DimCanal" msprop:FriendlyName="DimCanal" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="CanalKey" msprop:FriendlyName="CanalKey" msprop:DbColumnName="CanalKey" type="xs:int" />
+                  <xs:element name="LibelleCanal" msprop:FriendlyName="LibelleCanal" msprop:DbColumnName="LibelleCanal">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="LibelleCanalEN" msprop:FriendlyName="LibelleCanalEN" msprop:DbColumnName="LibelleCanalEN">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_DimMotif" msprop:DbTableName="DimMotif" msprop:FriendlyName="DimMotif" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="MotifKey" msprop:FriendlyName="MotifKey" msprop:DbColumnName="MotifKey" type="xs:int" />
+                  <xs:element name="LibelleMotif" msprop:FriendlyName="LibelleMotif" msprop:DbColumnName="LibelleMotif">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="TypeMotif" msprop:FriendlyName="TypeMotif" msprop:DbColumnName="TypeMotif">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="50" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_FactCommandes" msprop:DbTableName="FactCommandes" msprop:FriendlyName="FactCommandes" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="CommandeKey" msprop:FriendlyName="CommandeKey" msprop:DbColumnName="CommandeKey" type="xs:int" />
+                  <xs:element name="CodeCommande" msprop:FriendlyName="CodeCommande" msprop:DbColumnName="CodeCommande" type="xs:int" />
+                  <xs:element name="NumeroCommande" msprop:FriendlyName="NumeroCommande" msprop:DbColumnName="NumeroCommande">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="25" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="DateCommandeKey" msprop:FriendlyName="DateCommandeKey" msprop:DbColumnName="DateCommandeKey" type="xs:int" />
+                  <xs:element name="DateExpeditionKey" msprop:FriendlyName="DateExpeditionKey" msprop:DbColumnName="DateExpeditionKey" type="xs:int" />
+                  <xs:element name="ClientKey" msprop:FriendlyName="ClientKey" msprop:DbColumnName="ClientKey" type="xs:int" />
+                  <xs:element name="VendeurKey" msprop:FriendlyName="VendeurKey" msprop:DbColumnName="VendeurKey" type="xs:int" />
+                  <xs:element name="CanalKey" msprop:FriendlyName="CanalKey" msprop:DbColumnName="CanalKey" type="xs:int" />
+                  <xs:element name="NbLignes" msprop:FriendlyName="NbLignes" msprop:DbColumnName="NbLignes" type="xs:int" />
+                  <xs:element name="TailleOrdre" msprop:FriendlyName="TailleOrdre" msprop:DbColumnName="TailleOrdre" type="xs:unsignedByte" />
+                  <xs:element name="TailleCommande" msprop:FriendlyName="TailleCommande" msprop:DbColumnName="TailleCommande">
+                    <xs:simpleType>
+                      <xs:restriction base="xs:string">
+                        <xs:maxLength value="30" />
+                      </xs:restriction>
+                    </xs:simpleType>
+                  </xs:element>
+                  <xs:element name="MontantFret" msprop:FriendlyName="MontantFret" msprop:DbColumnName="MontantFret" type="xs:decimal" />
+                  <xs:element name="MontantTaxes" msprop:FriendlyName="MontantTaxes" msprop:DbColumnName="MontantTaxes" type="xs:decimal" />
+                  <xs:element name="DelaiExpedition" msprop:FriendlyName="DelaiExpedition" msprop:DbColumnName="DelaiExpedition" type="xs:int" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_FactVentes" msprop:DbTableName="FactVentes" msprop:FriendlyName="FactVentes" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="VenteKey" msprop:FriendlyName="VenteKey" msprop:DbColumnName="VenteKey" type="xs:int" />
+                  <xs:element name="CommandeKey" msprop:FriendlyName="CommandeKey" msprop:DbColumnName="CommandeKey" type="xs:int" />
+                  <xs:element name="NumLigne" msprop:FriendlyName="NumLigne" msprop:DbColumnName="NumLigne" type="xs:int" />
+                  <xs:element name="DateCommandeKey" msprop:FriendlyName="DateCommandeKey" msprop:DbColumnName="DateCommandeKey" type="xs:int" />
+                  <xs:element name="DateExpeditionKey" msprop:FriendlyName="DateExpeditionKey" msprop:DbColumnName="DateExpeditionKey" type="xs:int" />
+                  <xs:element name="ClientKey" msprop:FriendlyName="ClientKey" msprop:DbColumnName="ClientKey" type="xs:int" />
+                  <xs:element name="ProduitKey" msprop:FriendlyName="ProduitKey" msprop:DbColumnName="ProduitKey" type="xs:int" />
+                  <xs:element name="VendeurKey" msprop:FriendlyName="VendeurKey" msprop:DbColumnName="VendeurKey" type="xs:int" />
+                  <xs:element name="CanalKey" msprop:FriendlyName="CanalKey" msprop:DbColumnName="CanalKey" type="xs:int" />
+                  <xs:element name="PromotionKey" msprop:FriendlyName="PromotionKey" msprop:DbColumnName="PromotionKey" type="xs:int" />
+                  <xs:element name="Quantite" msprop:FriendlyName="Quantite" msprop:DbColumnName="Quantite" type="xs:int" />
+                  <xs:element name="MontantBrut" msprop:FriendlyName="MontantBrut" msprop:DbColumnName="MontantBrut" type="xs:decimal" />
+                  <xs:element name="MontantRemise" msprop:FriendlyName="MontantRemise" msprop:DbColumnName="MontantRemise" type="xs:decimal" />
+                  <xs:element name="MontantVente" msprop:FriendlyName="MontantVente" msprop:DbColumnName="MontantVente" type="xs:decimal" />
+                  <xs:element name="MontantCout" msprop:FriendlyName="MontantCout" msprop:DbColumnName="MontantCout" type="xs:decimal" />
+                  <xs:element name="MontantMarge" msprop:FriendlyName="MontantMarge" msprop:DbColumnName="MontantMarge" type="xs:decimal" minOccurs="0" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_FactMotifs" msprop:DbTableName="FactMotifs" msprop:FriendlyName="FactMotifs" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="CommandeKey" msprop:FriendlyName="CommandeKey" msprop:DbColumnName="CommandeKey" type="xs:int" />
+                  <xs:element name="MotifKey" msprop:FriendlyName="MotifKey" msprop:DbColumnName="MotifKey" type="xs:int" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+            <xs:element name="dbo_FactQuotas" msprop:DbTableName="FactQuotas" msprop:FriendlyName="FactQuotas" msprop:TableType="Table" msprop:DbSchemaName="dbo">
+              <xs:complexType>
+                <xs:sequence>
+                  <xs:element name="VendeurKey" msprop:FriendlyName="VendeurKey" msprop:DbColumnName="VendeurKey" type="xs:int" />
+                  <xs:element name="DateQuotaKey" msprop:FriendlyName="DateQuotaKey" msprop:DbColumnName="DateQuotaKey" type="xs:int" />
+                  <xs:element name="MontantQuota" msprop:FriendlyName="MontantQuota" msprop:DbColumnName="MontantQuota" type="xs:decimal" />
+                  <xs:element name="VentesPeriode" msprop:FriendlyName="VentesPeriode" msprop:DbColumnName="VentesPeriode" type="xs:decimal" />
+                </xs:sequence>
+              </xs:complexType>
+            </xs:element>
+          </xs:choice>
+        </xs:complexType>
+        <xs:unique name="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimDate" />
+          <xs:field xpath="DateKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimGeographie_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimGeographie" />
+          <xs:field xpath="GeographieKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimClient_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimClient" />
+          <xs:field xpath="ClientKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimVendeur_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimVendeur" />
+          <xs:field xpath="VendeurKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimProduit_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimProduit" />
+          <xs:field xpath="ProduitKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimPromotion_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimPromotion" />
+          <xs:field xpath="PromotionKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimCanal_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimCanal" />
+          <xs:field xpath="CanalKey" />
+        </xs:unique>
+        <xs:unique name="dbo_DimMotif_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_DimMotif" />
+          <xs:field xpath="MotifKey" />
+        </xs:unique>
+        <xs:unique name="dbo_FactCommandes_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_FactCommandes" />
+          <xs:field xpath="CommandeKey" />
+        </xs:unique>
+        <xs:unique name="dbo_FactVentes_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_FactVentes" />
+          <xs:field xpath="VenteKey" />
+        </xs:unique>
+        <xs:unique name="dbo_FactMotifs_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_FactMotifs" />
+          <xs:field xpath="CommandeKey" />
+          <xs:field xpath="MotifKey" />
+        </xs:unique>
+        <xs:unique name="dbo_FactQuotas_Constraint1" msdata:ConstraintName="Constraint1" msdata:PrimaryKey="true">
+          <xs:selector xpath=".//dbo_FactQuotas" />
+          <xs:field xpath="VendeurKey" />
+          <xs:field xpath="DateQuotaKey" />
+        </xs:unique>
+        <xs:keyref name="FactQuotas_VendeurKey" refer="dbo_DimVendeur_Constraint1">
+          <xs:selector xpath=".//dbo_FactQuotas" />
+          <xs:field xpath="VendeurKey" />
+        </xs:keyref>
+        <xs:keyref name="FactQuotas_DateQuotaKey" refer="Constraint1">
+          <xs:selector xpath=".//dbo_FactQuotas" />
+          <xs:field xpath="DateQuotaKey" />
+        </xs:keyref>
+        <xs:keyref name="FactMotifs_CommandeKey" refer="dbo_FactCommandes_Constraint1">
+          <xs:selector xpath=".//dbo_FactMotifs" />
+          <xs:field xpath="CommandeKey" />
+        </xs:keyref>
+        <xs:keyref name="FactMotifs_MotifKey" refer="dbo_DimMotif_Constraint1">
+          <xs:selector xpath=".//dbo_FactMotifs" />
+          <xs:field xpath="MotifKey" />
+        </xs:keyref>
+        <xs:keyref name="FactVentes_DateCommandeKey" refer="Constraint1">
+          <xs:selector xpath=".//dbo_FactVentes" />
+          <xs:field xpath="DateCommandeKey" />
+        </xs:keyref>
+        <xs:keyref name="FactVentes_DateExpeditionKey" refer="Constraint1">
+          <xs:selector xpath=".//dbo_FactVentes" />
+          <xs:field xpath="DateExpeditionKey" />
+        </xs:keyref>
+        <xs:keyref name="FactVentes_ClientKey" refer="dbo_DimClient_Constraint1">
+          <xs:selector xpath=".//dbo_FactVentes" />
+          <xs:field xpath="ClientKey" />
+        </xs:keyref>
+        <xs:keyref name="FactVentes_VendeurKey" refer="dbo_DimVendeur_Constraint1">
+          <xs:selector xpath=".//dbo_FactVentes" />
+          <xs:field xpath="VendeurKey" />
+        </xs:keyref>
+        <xs:keyref name="FactVentes_CanalKey" refer="dbo_DimCanal_Constraint1">
+          <xs:selector xpath=".//dbo_FactVentes" />
+          <xs:field xpath="CanalKey" />
+        </xs:keyref>
+        <xs:keyref name="FactVentes_CommandeKey" refer="dbo_FactCommandes_Constraint1">
+          <xs:selector xpath=".//dbo_FactVentes" />
+          <xs:field xpath="CommandeKey" />
+        </xs:keyref>
+        <xs:keyref name="FactVentes_ProduitKey" refer="dbo_DimProduit_Constraint1">
+          <xs:selector xpath=".//dbo_FactVentes" />
+          <xs:field xpath="ProduitKey" />
+        </xs:keyref>
+        <xs:keyref name="FactVentes_PromotionKey" refer="dbo_DimPromotion_Constraint1">
+          <xs:selector xpath=".//dbo_FactVentes" />
+          <xs:field xpath="PromotionKey" />
+        </xs:keyref>
+        <xs:keyref name="FactCommandes_DateCommandeKey" refer="Constraint1">
+          <xs:selector xpath=".//dbo_FactCommandes" />
+          <xs:field xpath="DateCommandeKey" />
+        </xs:keyref>
+        <xs:keyref name="FactCommandes_DateExpeditionKey" refer="Constraint1">
+          <xs:selector xpath=".//dbo_FactCommandes" />
+          <xs:field xpath="DateExpeditionKey" />
+        </xs:keyref>
+        <xs:keyref name="FactCommandes_ClientKey" refer="dbo_DimClient_Constraint1">
+          <xs:selector xpath=".//dbo_FactCommandes" />
+          <xs:field xpath="ClientKey" />
+        </xs:keyref>
+        <xs:keyref name="FactCommandes_VendeurKey" refer="dbo_DimVendeur_Constraint1">
+          <xs:selector xpath=".//dbo_FactCommandes" />
+          <xs:field xpath="VendeurKey" />
+        </xs:keyref>
+        <xs:keyref name="FactCommandes_CanalKey" refer="dbo_DimCanal_Constraint1">
+          <xs:selector xpath=".//dbo_FactCommandes" />
+          <xs:field xpath="CanalKey" />
+        </xs:keyref>
+        <xs:keyref name="DimClient_GeographieKey" refer="dbo_DimGeographie_Constraint1">
+          <xs:selector xpath=".//dbo_DimClient" />
+          <xs:field xpath="GeographieKey" />
+        </xs:keyref>
+      </xs:element>
+    </xs:schema>
+    <DSV_Ventes xmlns="" />
+  </Schema>
+</DataSourceView>

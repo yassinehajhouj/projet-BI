@@ -1,0 +1,925 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/25/2026 4:55:56 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="YASSINE"
+  DTS:CreatorName="YASSINE\hp"
+  DTS:DelayValidation="True"
+  DTS:DTSID="{833533AB-AD92-45C2-B16B-60DC2F77B32F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="16.0.1000.6"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Lecon1_ETL_Base"
+  DTS:ProtectionLevel="0"
+  DTS:VersionGUID="{8597F0DB-099B-4D0A-AE65-1274A071A2B1}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[CM_Ventes_STG]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{7F816D71-FDF0-444A-9976-62C0F690667E}"
+      DTS:ObjectName="CM_Ventes_STG">
+      <DTS:PropertyExpression
+        DTS:Name="ServerName">@[$Project::ServeurSQL]</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=localhost;Initial Catalog=Ventes_STG;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[FF_LignesCommande]"
+      DTS:CreationName="FLATFILE"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{AB1E232A-52EE-405C-B84F-075BE2E2E072}"
+      DTS:ObjectName="FF_LignesCommande">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::DossierSources] + "\\lignes\\lignes_2013-01.csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter="_x000D__x000A_"
+          DTS:TextQualifier="_x0022_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="C:\Users\hp\Downloads\projet BI\01_Dataset\sources\lignes\lignes_2013-01.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SalesOrderID"
+              DTS:DTSID="{BA599D11-5E45-49CC-AF43-17CCBBE4F567}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SalesOrderDetailID"
+              DTS:DTSID="{8236EC64-42B7-4C61-80B3-1C5648C1E283}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ProductID"
+              DTS:DTSID="{84D16918-A830-4EC6-BCA8-AB9444C94153}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="SpecialOfferID"
+              DTS:DTSID="{FC84B8B7-1865-4458-92C7-D8F3CB22AA60}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OrderQty"
+              DTS:DTSID="{2CDF4FD1-6000-4174-B2F5-58DD8BE44987}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="UnitPrice"
+              DTS:DTSID="{BEF3A040-8D73-41B0-9C94-260997044C27}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000D__x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="130"
+              DTS:TextQualified="True"
+              DTS:ObjectName="UnitPriceDiscount"
+              DTS:DTSID="{A4FCE5DC-34AD-493C-B437-004E2D2D7FBB}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{39C91FD7-2AA5-4F67-957E-D48FCF2739E1}"
+      DTS:IncludeInDebugDump="2345"
+      DTS:Namespace="User"
+      DTS:ObjectName="FichierCourant">
+      <DTS:VariableValue
+        DTS:DataType="8">C:\Users\hp\Downloads\projet BI\01_Dataset\sources\lignes\lignes_2013-01.csv</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{A23CA93E-358E-415B-B4FD-A4BE77EF1684}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LignesLues">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+    <DTS:Variable
+      DTS:CreationName=""
+      DTS:DTSID="{38817EEC-B4EF-45ED-B6B0-CEB80D76D71F}"
+      DTS:IncludeInDebugDump="6789"
+      DTS:Namespace="User"
+      DTS:ObjectName="LignesRejetees">
+      <DTS:VariableValue
+        DTS:DataType="3">0</DTS:VariableValue>
+    </DTS:Variable>
+  </DTS:Variables>
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\DFT - Lignes de commande"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{A55FB6CD-46B2-4DC4-A99C-3A5AAB4A28D1}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="DFT - Lignes de commande"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\DFT - Lignes de commande\Ajouter le fichier source"
+              componentClassID="Microsoft.DerivedColumn"
+              contactInfo="Derived Column;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Creates new column values by applying expressions to transformation input columns. Create new columns or overwrite existing ones. For example, concatenate the values from the 'first name' and 'last name' column to make a 'full name' column."
+              name="Ajouter le fichier source"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Lignes de commande\Ajouter le fichier source.Inputs[Derived Column Input]"
+                  description="Input to the Derived Column Transformation"
+                  name="Derived Column Input">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Lignes de commande\Ajouter le fichier source.Outputs[Derived Column Output]"
+                  description="Default Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  name="Derived Column Output"
+                  synchronousInputId="Package\DFT - Lignes de commande\Ajouter le fichier source.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Ajouter le fichier source.Outputs[Derived Column Output].Columns[FichierSource]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Computation"
+                      errorRowDisposition="FailComponent"
+                      length="260"
+                      lineageId="Package\DFT - Lignes de commande\Ajouter le fichier source.Outputs[Derived Column Output].Columns[FichierSource]"
+                      name="FichierSource"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Expression"
+                          name="Expression">(DT_WSTR,260)@[User::FichierCourant]</property>
+                        <property
+                          containsID="true"
+                          dataType="System.String"
+                          description="Derived Column Friendly Expression"
+                          expressionType="Notify"
+                          name="FriendlyExpression">(DT_WSTR,260)@[User::FichierCourant]</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Lignes de commande\Ajouter le fichier source.Outputs[Derived Column Error Output]"
+                  description="Error Output of the Derived Column Transformation"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Derived Column Error Output"
+                  synchronousInputId="Package\DFT - Lignes de commande\Ajouter le fichier source.Inputs[Derived Column Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Ajouter le fichier source.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Lignes de commande\Ajouter le fichier source.Outputs[Derived Column Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Ajouter le fichier source.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Lignes de commande\Ajouter le fichier source.Outputs[Derived Column Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Lignes de commande\Compter les lignes lues"
+              componentClassID="Microsoft.RowCount"
+              contactInfo="Row Count;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Counts rows as they pass through a data flow. For example, use the number of rows processed to determine whether or not to perform cleanup operations, or update text in an e-mail message to communicate processing status."
+              name="Compter les lignes lues">
+              <properties>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable to hold the row count."
+                  name="VariableName">User::LignesLues</property>
+              </properties>
+              <inputs>
+                <input
+                  refId="Package\DFT - Lignes de commande\Compter les lignes lues.Inputs[Row Count Input 1]"
+                  hasSideEffects="true"
+                  name="Row Count Input 1">
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Lignes de commande\Compter les lignes lues.Outputs[Row Count Output 1]"
+                  name="Row Count Output 1"
+                  synchronousInputId="Package\DFT - Lignes de commande\Compter les lignes lues.Inputs[Row Count Input 1]">
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Lignes de commande\Convertir les types"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              localeId="1033"
+              name="Convertir les types"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\DFT - Lignes de commande\Convertir les types.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Lignes de commande\Convertir les types.Inputs[Data Conversion Input].Columns[SalesOrderDetailID]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="SalesOrderDetailID"
+                      lineageId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[SalesOrderDetailID]" />
+                    <inputColumn
+                      refId="Package\DFT - Lignes de commande\Convertir les types.Inputs[Data Conversion Input].Columns[OrderQty]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="OrderQty"
+                      lineageId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[OrderQty]" />
+                    <inputColumn
+                      refId="Package\DFT - Lignes de commande\Convertir les types.Inputs[Data Conversion Input].Columns[UnitPrice]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="UnitPrice"
+                      lineageId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[UnitPrice]" />
+                    <inputColumn
+                      refId="Package\DFT - Lignes de commande\Convertir les types.Inputs[Data Conversion Input].Columns[UnitPriceDiscount]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="UnitPriceDiscount"
+                      lineageId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[UnitPriceDiscount]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\DFT - Lignes de commande\Convertir les types.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Output].Columns[SalesOrderDetailID_conv]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Output].Columns[SalesOrderDetailID_conv]"
+                      name="SalesOrderDetailID_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[SalesOrderDetailID]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Output].Columns[OrderQty_conv]"
+                      dataType="i4"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Output].Columns[OrderQty_conv]"
+                      name="OrderQty_conv"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[OrderQty]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Output].Columns[UnitPrice_conv]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Output].Columns[UnitPrice_conv]"
+                      name="UnitPrice_conv"
+                      precision="19"
+                      scale="4"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[UnitPrice]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Output].Columns[UnitPriceDiscount_conv]"
+                      dataType="numeric"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      lineageId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Output].Columns[UnitPriceDiscount_conv]"
+                      name="UnitPriceDiscount_conv"
+                      precision="10"
+                      scale="4"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[UnitPriceDiscount]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\DFT - Lignes de commande\Convertir les types.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="Destination - stg_LignesCommande"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg].[LignesCommande]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[CM_Ventes_STG]"
+                  connectionManagerRefId="Package.ConnectionManagers[CM_Ventes_STG]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].Columns[SalesOrderID]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="SalesOrderID"
+                      externalMetadataColumnId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].ExternalColumns[SalesOrderID]"
+                      lineageId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[SalesOrderID]" />
+                    <inputColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].Columns[SalesOrderDetailID_conv]"
+                      cachedDataType="i4"
+                      cachedName="SalesOrderDetailID_conv"
+                      externalMetadataColumnId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].ExternalColumns[SalesOrderDetailID]"
+                      lineageId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Output].Columns[SalesOrderDetailID_conv]" />
+                    <inputColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].Columns[ProductID]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="ProductID"
+                      externalMetadataColumnId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].ExternalColumns[ProductID]"
+                      lineageId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[ProductID]" />
+                    <inputColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].Columns[SpecialOfferID]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="SpecialOfferID"
+                      externalMetadataColumnId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].ExternalColumns[SpecialOfferID]"
+                      lineageId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[SpecialOfferID]" />
+                    <inputColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].Columns[OrderQty_conv]"
+                      cachedDataType="i4"
+                      cachedName="OrderQty_conv"
+                      externalMetadataColumnId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].ExternalColumns[OrderQty]"
+                      lineageId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Output].Columns[OrderQty_conv]" />
+                    <inputColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].Columns[UnitPrice_conv]"
+                      cachedDataType="numeric"
+                      cachedName="UnitPrice_conv"
+                      cachedPrecision="19"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].ExternalColumns[UnitPrice]"
+                      lineageId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Output].Columns[UnitPrice_conv]" />
+                    <inputColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].Columns[UnitPriceDiscount_conv]"
+                      cachedDataType="numeric"
+                      cachedName="UnitPriceDiscount_conv"
+                      cachedPrecision="10"
+                      cachedScale="4"
+                      externalMetadataColumnId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].ExternalColumns[UnitPriceDiscount]"
+                      lineageId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Output].Columns[UnitPriceDiscount_conv]" />
+                    <inputColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].Columns[FichierSource]"
+                      cachedDataType="wstr"
+                      cachedLength="260"
+                      cachedName="FichierSource"
+                      externalMetadataColumnId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].ExternalColumns[FichierSource]"
+                      lineageId="Package\DFT - Lignes de commande\Ajouter le fichier source.Outputs[Derived Column Output].Columns[FichierSource]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].ExternalColumns[SalesOrderID]"
+                      dataType="wstr"
+                      length="50"
+                      name="SalesOrderID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].ExternalColumns[SalesOrderDetailID]"
+                      dataType="i4"
+                      name="SalesOrderDetailID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].ExternalColumns[ProductID]"
+                      dataType="wstr"
+                      length="50"
+                      name="ProductID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].ExternalColumns[SpecialOfferID]"
+                      dataType="wstr"
+                      length="50"
+                      name="SpecialOfferID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].ExternalColumns[OrderQty]"
+                      dataType="i4"
+                      name="OrderQty" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].ExternalColumns[UnitPrice]"
+                      dataType="numeric"
+                      name="UnitPrice"
+                      precision="19"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].ExternalColumns[UnitPriceDiscount]"
+                      dataType="numeric"
+                      name="UnitPriceDiscount"
+                      precision="10"
+                      scale="4" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input].ExternalColumns[FichierSource]"
+                      dataType="wstr"
+                      length="260"
+                      name="FichierSource" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\DFT - Lignes de commande\Source - Fichier CSV"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Source - Fichier CSV"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">false</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[FF_LignesCommande]"
+                  connectionManagerRefId="Package.ConnectionManagers[FF_LignesCommande]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[SalesOrderID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].ExternalColumns[SalesOrderID]"
+                      length="50"
+                      lineageId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[SalesOrderID]"
+                      name="SalesOrderID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[SalesOrderDetailID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].ExternalColumns[SalesOrderDetailID]"
+                      length="50"
+                      lineageId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[SalesOrderDetailID]"
+                      name="SalesOrderDetailID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[ProductID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].ExternalColumns[ProductID]"
+                      length="50"
+                      lineageId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[ProductID]"
+                      name="ProductID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[SpecialOfferID]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].ExternalColumns[SpecialOfferID]"
+                      length="50"
+                      lineageId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[SpecialOfferID]"
+                      name="SpecialOfferID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[OrderQty]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].ExternalColumns[OrderQty]"
+                      length="50"
+                      lineageId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[OrderQty]"
+                      name="OrderQty"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[UnitPrice]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].ExternalColumns[UnitPrice]"
+                      length="50"
+                      lineageId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[UnitPrice]"
+                      name="UnitPrice"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[UnitPriceDiscount]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].ExternalColumns[UnitPriceDiscount]"
+                      length="50"
+                      lineageId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].Columns[UnitPriceDiscount]"
+                      name="UnitPriceDiscount"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].ExternalColumns[SalesOrderID]"
+                      dataType="wstr"
+                      length="50"
+                      name="SalesOrderID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].ExternalColumns[SalesOrderDetailID]"
+                      dataType="wstr"
+                      length="50"
+                      name="SalesOrderDetailID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].ExternalColumns[ProductID]"
+                      dataType="wstr"
+                      length="50"
+                      name="ProductID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].ExternalColumns[SpecialOfferID]"
+                      dataType="wstr"
+                      length="50"
+                      name="SpecialOfferID" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].ExternalColumns[OrderQty]"
+                      dataType="wstr"
+                      length="50"
+                      name="OrderQty" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].ExternalColumns[UnitPrice]"
+                      dataType="wstr"
+                      length="50"
+                      name="UnitPrice" />
+                    <externalMetadataColumn
+                      refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output].ExternalColumns[UnitPriceDiscount]"
+                      dataType="wstr"
+                      length="50"
+                      name="UnitPriceDiscount" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\DFT - Lignes de commande.Paths[Data Conversion Output]"
+              endId="Package\DFT - Lignes de commande\Destination - stg_LignesCommande.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\DFT - Lignes de commande\Convertir les types.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\DFT - Lignes de commande.Paths[Derived Column Output]"
+              endId="Package\DFT - Lignes de commande\Convertir les types.Inputs[Data Conversion Input]"
+              name="Derived Column Output"
+              startId="Package\DFT - Lignes de commande\Ajouter le fichier source.Outputs[Derived Column Output]" />
+            <path
+              refId="Package\DFT - Lignes de commande.Paths[Flat File Source Output]"
+              endId="Package\DFT - Lignes de commande\Compter les lignes lues.Inputs[Row Count Input 1]"
+              name="Flat File Source Output"
+              startId="Package\DFT - Lignes de commande\Source - Fichier CSV.Outputs[Flat File Source Output]" />
+            <path
+              refId="Package\DFT - Lignes de commande.Paths[Row Count Output 1]"
+              endId="Package\DFT - Lignes de commande\Ajouter le fichier source.Inputs[Derived Column Input]"
+              name="Row Count Output 1"
+              startId="Package\DFT - Lignes de commande\Compter les lignes lues.Outputs[Row Count Output 1]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\SQL - Vider la table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:DelayValidation="True"
+      DTS:DTSID="{DFF3C468-4484-4395-B3E6-DE4B1796761C}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="SQL - Vider la table"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{7F816D71-FDF0-444A-9976-62C0F690667E}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg.LignesCommande;" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[{DFD0FBB1-24E7-4AA5-A40A-F236DB202763\}]"
+      DTS:CreationName=""
+      DTS:DTSID="{DFD0FBB1-24E7-4AA5-A40A-F236DB202763}"
+      DTS:From="Package\SQL - Vider la table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="{DFD0FBB1-24E7-4AA5-A40A-F236DB202763}"
+      DTS:To="Package\DFT - Lignes de commande" />
+  </DTS:PrecedenceConstraints>
+</DTS:Executable>

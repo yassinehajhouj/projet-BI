@@ -1,0 +1,20 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{159641D6-6404-4A2A-AE62-294DE0FE8301}") = "Ventes_ETL", "03_SSIS\Ventes_ETL\Ventes_ETL.dtproj", "{6F1D2A60-3B1E-4C55-9A53-0A1157C0E701}"
+EndProject
+Project("{D2ABAB84-BF74-430A-B69E-9DC6D40DDA17}") = "Ventes_OLAP", "04_SSAS\Ventes_OLAP\Ventes_OLAP.dwproj", "{6F1D2A60-3B1E-4C55-9A53-0A1157C0E702}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|Default = Development|Default
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6F1D2A60-3B1E-4C55-9A53-0A1157C0E701}.Development|Default.ActiveCfg = Development
+		{6F1D2A60-3B1E-4C55-9A53-0A1157C0E701}.Development|Default.Build.0 = Development
+		{6F1D2A60-3B1E-4C55-9A53-0A1157C0E702}.Development|Default.ActiveCfg = Development
+		{6F1D2A60-3B1E-4C55-9A53-0A1157C0E702}.Development|Default.Build.0 = Development
+	EndGlobalSection
+EndGlobal

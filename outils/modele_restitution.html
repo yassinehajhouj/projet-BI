@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explorateur du cube Ventes</title>
+<style>
+:root{color-scheme:light;--plan:#f9f9f9;--carte:#fff;--encre:#191919;--encre2:#666;--grille:#e7e7e7;--axe:#c2c2c2;--bord:rgba(11,11,11,.12);--s1:#257de0;--s2:#f47230;--pos:#257de0;--neg:#ec4647;--ok:#0aac23;--moyen:#fbb315;--mauvais:#dc3c3d;--lavis:#eaf3fe;--marine:#14304f;--code:#f3f5f8}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--plan:#0b0b0b;--carte:#191919;--encre:#efefef;--encre2:#9c9c9c;--grille:#303030;--axe:#474747;--bord:rgba(255,255,255,.14);--s1:#338ced;--s2:#e76624;--pos:#338ced;--neg:#eb6263;--lavis:#14283f;--marine:#cfe2f8;--code:#101418}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--plan);color:var(--encre);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main,header{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding-top:22px}
+h1{font-size:24px;margin:0;color:var(--marine)}h2{font-size:17px;margin:0 0 2px}h3{font-size:15px;margin:0 0 4px}
+p{margin:0 0 8px}.note{color:var(--encre2);font-size:13px}
+nav{display:flex;gap:4px;border-bottom:1px solid var(--bord);margin:16px 0 18px;flex-wrap:wrap}
+nav button{background:none;border:0;border-bottom:3px solid transparent;padding:9px 14px;font:inherit;color:var(--encre2);cursor:pointer}
+nav button[aria-selected=true]{color:var(--encre);border-color:var(--s1);font-weight:600}
+button,select,input{font:inherit;color:inherit}
+.b{background:var(--carte);border:1px solid var(--axe);border-radius:7px;padding:5px 11px;cursor:pointer}
+.b:hover{background:var(--lavis)}.b.p{background:var(--s1);border-color:var(--s1);color:#fff}
+.b:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+select{background:var(--carte);border:1px solid var(--axe);border-radius:7px;padding:5px 8px}
+.filtres{display:flex;gap:14px;flex-wrap:wrap;align-items:end;margin-bottom:14px}
+.filtres label{display:grid;font-size:13px;color:var(--encre2);gap:3px}.filtres select{color:var(--encre);font-size:15px}
+.carte{background:var(--carte);border:1px solid var(--bord);border-radius:10px;padding:16px 18px;min-width:0}
+.g{display:grid;gap:14px;margin-bottom:14px}.g2{grid-template-columns:1fr 1fr}.g5{grid-template-columns:repeat(5,1fr)}.gx{grid-template-columns:minmax(0,1fr) 340px}
+.kpi{padding:13px 15px;text-align:left;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;width:100%}
+.kpi:hover{border-color:var(--s1)}.kpi .v{font-size:27px;font-weight:600;line-height:1.25}.kpi .l{font-size:14px}
+.etat{display:inline-flex;gap:6px;align-items:center;font-size:13px;font-weight:600}
+.etat i{width:11px;height:11px;border-radius:50%;background:var(--axe)}.etat .ok{background:var(--ok)}.etat .moyen{background:var(--moyen);border-radius:2px;transform:rotate(45deg)}.etat .mauvais{background:var(--mauvais);border-radius:2px}
+.tete{display:flex;justify-content:space-between;gap:10px;align-items:start;margin-bottom:8px}.tete .b{font-size:13px;white-space:nowrap;padding:3px 9px}
+.leg{display:flex;gap:16px;font-size:13px;color:var(--encre2);margin:2px 0 6px}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+svg{display:block;width:100%;overflow:visible}svg text{fill:var(--encre2);font-size:12px}svg text.f{fill:var(--encre);font-size:13px}
+.defile{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 10px;border-bottom:1px solid var(--grille);text-align:right;white-space:nowrap}th{font-weight:600;color:var(--encre2)}
+th:first-child,td:first-child{text-align:left}tfoot td,.tot{font-weight:600;border-top:1px solid var(--axe)}
+td.cel{cursor:pointer}td.cel:hover{outline:2px solid var(--s1);outline-offset:-2px}
+.lien{background:none;border:0;padding:0;color:inherit;font-weight:600;cursor:pointer;border-bottom:1px dotted var(--s1)}.lien:hover{color:var(--s1)}
+pre{background:var(--code);border-radius:8px;padding:11px 13px;margin:6px 0;white-space:pre-wrap;overflow-wrap:anywhere;font:12.5px/1.5 Consolas,monospace}
+ol.jr{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}ol.jr li{padding:7px 0;border-bottom:1px solid var(--grille);font-size:13px}ol.jr b{display:block;font-size:14px}
+.fil{font-size:14px;margin:0 0 6px}.puces{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:14px}.puces label{white-space:nowrap}
+fieldset{border:0;padding:0;margin:0 0 9px}legend{font-size:13px;color:var(--encre2);padding:0}
+.avis{border-left:4px solid var(--s1);background:var(--lavis);padding:9px 13px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px}
+input[type=range]{width:100%;accent-color:var(--s1)}.cur{display:grid;grid-template-columns:1fr auto;margin-bottom:9px;font-size:14px}.cur input{grid-column:1/-1}.cur output{font-weight:600}
+#bulle{position:fixed;pointer-events:none;background:var(--carte);border:1px solid var(--axe);border-radius:8px;padding:8px 11px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.18);display:none;z-index:9;max-width:290px}
+#bulle b{font-size:14px}#bulle .t{color:var(--encre2)}
+#bulle .r i{display:inline-block;width:14px;height:3px;vertical-align:4px;margin-right:6px}
+ul.ret{margin:4px 0 0;padding-left:19px}ul.ret li{margin-bottom:5px}
+dl{display:grid;grid-template-columns:118px 1fr;gap:3px 10px;margin:6px 0 0;font-size:14px}dt{color:var(--encre2)}dd{margin:0}
+.fiche:target,.fiche.vue{border-color:var(--s1);box-shadow:0 0 0 1px var(--s1)}
+@media(max-width:980px){.g2,.gx{grid-template-columns:minmax(0,1fr)}.g5{grid-template-columns:1fr 1fr}}
+@media print{nav,.filtres,.b{display:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Explorateur du cube Ventes</h1>
+  <p class="note" id="contexte"></p>
+</header>
+<main>
+  <nav role="tablist" id="onglets"></nav>
+  <section id="pilotage"></section>
+  <section id="explorer" hidden></section>
+  <section id="simuler" hidden></section>
+  <section id="fiches" hidden></section>
+</main>
+<div id="bulle" role="status"></div>
+<script type="application/json" id="donnees">/*DONNEES*/</script>
+<script>
+'use strict';
+const D=JSON.parse(document.getElementById('donnees').textContent), M=D.meta, $=s=>document.querySelector(s);
+// ---------- Modèle ----------
+const DIM={}; const ORDRE=['temps','canal','lieu','produit'];
+M.dims.forEach((d,k)=>{DIM[d.id]={...d,k,m:d.membres.map((x,i)=>({i,c:x[0],u:x[1],p:x[2],l:x[3]}))}});
+const racine=(d,i)=>{const m=DIM[d].m;while(m[i].p>=0)i=m[i].p;return i};
+const dans=(d,i,a)=>{const m=DIM[d].m;while(i>=0){if(i===a)return true;i=m[i].p}return false};
+const remonte=(d,i,l)=>{const m=DIM[d].m;while(m[i].l>l)i=m[i].p;return i};
+const CEL=D.cellules.map(c=>({temps:c[0],canal:c[1],lieu:c[2],produit:c[3],ca:c[4],marge:c[5],rem:c[6],qte:c[7]}));
+const CMD=D.commandes.map(c=>({temps:c[0],canal:c[1],lieu:c[2],n:c[3]}));
+const LIGNE=DIM.canal.m.find(x=>x.c==='En ligne').i, REV=DIM.canal.m.find(x=>x.c==='Revendeurs').i;
+const MOIS=DIM.temps.m.filter(x=>x.l===3), cle=u=>+u.match(/&\[(\d+)\]/)[1];
+const parCle=new Map(MOIS.map(m=>[cle(m.u),m.i])), COMP=new Set(M.comparables);
+const zero=()=>({ca:0,marge:0,rem:0,qte:0,n:0,cells:0});
+const plus=(t,c)=>{t.ca+=c.ca;t.marge+=c.marge;t.rem+=c.rem;t.qte+=c.qte;t.cells++;return t};
+const somme=f=>CEL.reduce((t,c)=>f(c)?plus(t,c):t,zero());
+const grouper=(f,k)=>{const r=new Map();for(const c of CEL)if(f(c)){const x=k(c);if(!r.has(x))r.set(x,zero());plus(r.get(x),c)}return r};
+// ---------- Formats ----------
+const nf=(d=0)=>new Intl.NumberFormat('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const n0=x=>nf().format(x), usd=x=>n0(x)+' USD', pct=(x,d=1)=>x==null||!isFinite(x)?'–':nf(d).format(x*100)+' %', sig=(x,d=1)=>(x>0?'+':'')+pct(x,d);
+const court=x=>{const a=Math.abs(x);return a>=1e6?nf(a>=1e8?0:a>=1e7?1:2).format(x/1e6)+' M':a>=1e4?n0(x/1e3)+' k':n0(x)};
+const axeV=x=>{const a=Math.abs(x),n=new Intl.NumberFormat('fr-FR',{maximumFractionDigits:2});return a<1e-6?'0':a>=1e6?n.format(x/1e6)+' M':a>=1e4?n.format(x/1e3)+' k':n.format(x)};
+const moisCourt=c=>c.replace(/^\S+/,m=>({Janvier:'Janv.','Février':'Févr.',Juillet:'Juil.',Septembre:'Sept.',Octobre:'Oct.',Novembre:'Nov.','Décembre':'Déc.'}[m]||m));
+const MES={
+ ca:{n:"Chiffre d'affaires",u:'[Measures].[CA]',v:t=>t.ca,f:n0,add:'additive'},
+ marge:{n:'Marge brute',u:'[Measures].[Marge Brute]',v:t=>t.marge,f:n0,add:'additive'},
+ taux:{n:'Taux de marge',u:'[Measures].[Taux de Marge]',v:t=>t.ca?t.marge/t.ca:null,f:x=>pct(x),add:'non additive (ratio)'},
+ qte:{n:'Quantité',u:'[Measures].[Quantité]',v:t=>t.qte,f:n0,add:'additive'},
+ rem:{n:'Remises',u:'[Measures].[Remises]',v:t=>t.rem,f:n0,add:'additive'},
+ txrem:{n:'Taux de remise',u:'[Measures].[Taux de Remise]',v:t=>t.ca+t.rem?t.rem/(t.ca+t.rem):null,f:x=>pct(x),add:'non additive (ratio)'},
+ cmd:{n:'Nombre de commandes',u:'[Measures].[Nombre de Commandes]',v:t=>t.n,f:n0,add:'non additive entre produits (comptage distinct)'}};
+// ---------- Petits outils d'affichage ----------
+const el=(t,a={},...e)=>{const x=document.createElement(t);for(const k in a)k.startsWith('on')?x.addEventListener(k.slice(2),a[k]):k==='class'?x.className=a[k]:a[k]===true?x.setAttribute(k,''):a[k]!==false&&a[k]!=null&&x.setAttribute(k,a[k]);x.append(...e.flat().filter(y=>y!=null));return x};
+const sv=(t,a={},txt)=>{const x=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)x.setAttribute(k,a[k]);if(txt!=null)x.textContent=txt;return x};
+const bulle=$('#bulle');
+function montre(e,titre,lignes){bulle.replaceChildren(el('div',{class:'t'},titre),...lignes.map(l=>el('div',{class:'r'},l[2]?el('i',{style:'background:'+l[2]}):null,el('b',{},l[1]),' '+l[0])));
+ bulle.style.display='block';let x=e.clientX,y=e.clientY;if(x==null||(!x&&!y)){const r=e.target.getBoundingClientRect();x=r.right;y=r.top}
+ const w=bulle.offsetWidth,h=bulle.offsetHeight;bulle.style.left=Math.max(6,Math.min(x+14,innerWidth-w-8))+'px';bulle.style.top=Math.max(6,Math.min(y+14,innerHeight-h-8))+'px'}
+const cache=()=>bulle.style.display='none';
+const survol=(x,titre,lignes)=>{x.setAttribute('tabindex',0);x.setAttribute('role','img');x.setAttribute('aria-label',titre+' : '+lignes.map(l=>l[0]+' '+l[1]).join(', '));for(const v of['pointermove','focus'])x.addEventListener(v,e=>montre(e,titre,lignes));for(const v of['pointerleave','blur'])x.addEventListener(v,cache);return x};
+const tableau=(cols,lignes)=>el('div',{class:'defile'},el('table',{},el('thead',{},el('tr',{},cols.map(c=>el('th',{scope:'col'},c)))),el('tbody',{},lignes.map(l=>el('tr',{},l.map(c=>el('td',{},c)))))));
+const vues={};
+function graphique(id,titre,sous,legende,dessin,cols,lignes){ // carte avec bascule graphique / tableau
+ const corps=el('div'), bt=el('button',{class:'b',onclick:()=>{vues[id]=!vues[id];maj()}});
+ const c=el('div',{class:'carte'},el('div',{class:'tete'},el('div',{},el('h2',{},titre),el('p',{class:'note'},sous)),bt),corps);
+ function maj(){bt.textContent=vues[id]?'Voir le graphique':'Voir les données';corps.replaceChildren();if(vues[id])corps.append(tableau(cols,lignes));else{if(legende)corps.append(el('div',{class:'leg'},legende.map(l=>el('span',{},el('i',{style:'background:'+l[1]}),l[0]))));const z=el('div');corps.append(z);dessin(z,Math.max(300,z.clientWidth||c.clientWidth-38||560))}}
+ c.maj=maj;return c}
+const echelle=(min,max,n=4)=>{const e=(max-min)||1,b=10**Math.floor(Math.log10(e/n)),p=[1,2,2.5,5,10].map(x=>x*b).find(x=>e/x<=n)||b*10,r=[];for(let v=Math.floor(min/p)*p;v<max+p*.999;v+=p)r.push(+v.toFixed(10));return r};
+const barre=(x0,x1,y,h)=>{const g=x1<x0,w=Math.abs(x1-x0),r=Math.min(4,w);return g?`M${x0} ${y}H${x1+r}q${-r} 0 ${-r} ${r}V${y+h-r}q0 ${r} ${r} ${r}H${x0}Z`:`M${x0} ${y}H${x1-r}q${r} 0 ${r} ${r}V${y+h-r}q0 ${r} ${-r} ${r}H${x0}Z`};
+function barres(z,w,items,opt){ // barres horizontales, positives et négatives
+ const pas=opt.pas||32,h=18,gl=opt.gauche||150,ht=items.length*pas+6,mn=Math.min(0,...items.map(i=>i.v)),mx=Math.max(0,...items.map(i=>i.v)),mg=mn<0?64:0,X=v=>gl+mg+(v-mn)/((mx-mn)||1)*(w-gl-mg-74);
+ const s=sv('svg',{viewBox:`0 0 ${w} ${ht}`,height:ht});
+ items.forEach((it,i)=>{const y=i*pas+6;s.append(sv('text',{x:0,y:y+13,class:'f'},it.c));
+  s.append(sv('path',{d:barre(X(0),X(it.v),y,h),fill:it.coul}));
+  s.append(sv('text',{x:it.v<0?X(it.v)-6:X(it.v)+6,y:y+13,'text-anchor':it.v<0?'end':'start',class:'f'},(opt.f||court)(it.v)));
+  s.append(survol(sv('rect',{x:0,y:y-6,width:w,height:pas,fill:'transparent'}),it.c,it.info))});
+ s.append(sv('line',{x1:X(0),x2:X(0),y1:0,y2:ht,stroke:'var(--axe)'}));z.append(s)}
+
+// ---------- 1. Pilotage ----------
+const FP={temps:'',canal:'',lieu:'',produit:''};
+const filtreP=(sauf=[])=>c=>ORDRE.every(d=>sauf.includes(d)||FP[d]===''||c[d]===undefined||dans(d,c[d],+FP[d]));
+const evalue=(r,ok,moy)=>r==null||!isFinite(r)?['','Sans objet']:r>=ok?['ok','Objectif atteint']:r>=moy?['moyen','Proche de l\u2019objectif']:['mauvais','Objectif non atteint'];
+function pilotage(){
+ const s=$('#pilotage'),opts=(d,nom,l)=>el('label',{},nom,el('select',{'data-d':d,onchange:e=>{FP[d]=e.target.value;pilotage();$(`[data-d=${d}]`).focus()}},el('option',{value:''},'Tous'),DIM[d].m.filter(l).map(x=>el('option',{value:x.i,selected:FP[d]===String(x.i)},(x.l?'\u2003':'')+x.c))));
+ let lieux=[];DIM.lieu.m.filter(x=>x.l===0).forEach(z=>{lieux.push(z);const e=DIM.lieu.m.filter(x=>x.p===z.i);if(e.length>1)lieux.push(...e)});
+ const selLieu=opts('lieu','Zone ou pays',x=>false);selLieu.querySelector('select').append(...lieux.map(x=>el('option',{value:x.i,selected:FP.lieu===String(x.i)},(x.l?'\u2003':'')+x.c)));
+ const f=filtreP(),T=somme(f),actifs=ORDRE.filter(d=>FP[d]!=='');
+ const nb=FP.produit===''?CMD.reduce((t,c)=>f(c)?t+c.n:t,0):null;
+ // croissance : mois comparables seulement, comme la mesure du cube
+ let a=0,b=0;const ft=filtreP(['temps']),ids=new Set([...COMP].filter(i=>FP.temps===''||dans('temps',i,+FP.temps))),av=new Set([...ids].map(i=>parCle.get(cle(DIM.temps.m[i].u)-100)));
+ for(const c of CEL)if(ft(c)){if(ids.has(c.temps))a+=c.ca;if(av.has(c.temps))b+=c.ca}
+ const cr=b?a/b-1:null,tm=T.ca?T.marge/T.ca:null,fl=filtreP(['canal']),tc=somme(fl),tl=somme(c=>fl(c)&&c.canal===LIGNE),pl=FP.canal===''&&tc.ca?tl.ca/tc.ca:null;
+ let qv=0,qq=0;M.quotas.forEach(q=>{if(FP.temps===''||q[0]===+FP.temps){qv+=q[1];qq+=q[2]}});const aq=qq?qv/qq:null;
+ const tuile=(id,l,v,obj,et,ec)=>el('button',{class:'carte kpi',title:"Ouvrir la fiche de l'indicateur",onclick:()=>{aller('fiches');const x=$('#f-'+id);document.querySelectorAll('.fiche').forEach(y=>y.classList.toggle('vue',y===x));x.scrollIntoView({block:'center'})}},el('div',{class:'l'},l),el('div',{class:'v'},v),et?el('div',{class:'etat'},el('i',{class:et[0]}),et[1]):null,el('div',{class:'note'},obj),ec?el('div',{class:'note'},ec):null);
+ const pts=x=>'Écart : '+(x>0?'+':'')+nf(1).format(x*100)+' points';
+ const an=FP.temps===''?null:DIM.temps.m[+FP.temps].c;
+ const kpis=el('div',{class:'g g5'},
+  tuile('ca',"Chiffre d'affaires",court(T.ca)+' USD',nb!=null?n0(nb)+' commandes':'Commandes : non additives par produit',null,'Marge brute : '+court(T.marge)+' USD'),
+  tuile('croissance','Croissance comparable',cr==null?'–':sig(cr),'Objectif : +10 %',evalue(cr==null?null:(1+cr)/1.1,1,.9),cr==null?'Aucun mois comparable':pts(cr-.1)),
+  tuile('marge','Taux de marge brute',pct(tm),'Objectif : 12 %',evalue(tm,.12,.08),tm==null?null:pts(tm-.12)),
+  tuile('ligne','Part des ventes en ligne',pct(pl),'Objectif : 30 %',evalue(pl,.3,.2),pl==null?'Un seul canal sélectionné':pts(pl-.3)),
+  tuile('quota','Atteinte des quotas',pct(aq),'Objectif : 100 %',evalue(aq,1,.85),'Toute l\u2019équipe, '+(an||'toutes années')));
+ // série mensuelle
+ const gm=grouper(f,c=>c.temps*10+c.canal),mois=MOIS.filter(m=>FP.temps===''||dans('temps',m.i,+FP.temps)),canaux=[[LIGNE,'En ligne','var(--s1)'],[REV,'Revendeurs','var(--s2)']].filter(c=>FP.canal===''||+FP.canal===c[0]);
+ const val=(m,c)=>gm.get(m.i*10+c[0])?.ca||0;
+ const serie=(z,w)=>{const H=250,g=48,bas=26,mx=Math.max(1,...mois.flatMap(m=>canaux.map(c=>val(m,c)))),ti=echelle(0,mx),X=i=>g+(mois.length>1?i/(mois.length-1):.5)*(w-g-14),Y=v=>H-bas-v/ti.at(-1)*(H-bas-12),s=sv('svg',{viewBox:`0 0 ${w} ${H}`,height:H});
+  ti.forEach(t=>{s.append(sv('line',{x1:g,x2:w,y1:Y(t),y2:Y(t),stroke:t?'var(--grille)':'var(--axe)'}),sv('text',{x:g-8,y:Y(t)+4,'text-anchor':'end'},axeV(t)))});
+  const saut=Math.ceil(mois.length/(w/78));mois.forEach((m,i)=>{if(i%saut===0)s.append(sv('text',{x:X(i),y:H-6,'text-anchor':'middle'},moisCourt(m.c)))});
+  const rep=sv('line',{y1:8,y2:H-bas,stroke:'var(--axe)',visibility:'hidden'});s.append(rep);
+  canaux.forEach(c=>s.append(sv('polyline',{points:mois.map((m,i)=>X(i)+','+Y(val(m,c))).join(' '),fill:'none',stroke:c[2],'stroke-width':2,'stroke-linejoin':'round','stroke-linecap':'round'})));
+  const pt=canaux.map(c=>{const p=sv('circle',{r:4.5,fill:c[2],stroke:'var(--carte)','stroke-width':2,visibility:'hidden'});s.append(p);return p});
+  const zone=sv('rect',{x:g,y:0,width:w-g,height:H-bas,fill:'transparent',tabindex:0,role:'img','aria-label':'Ventes mensuelles par canal, flèches gauche et droite pour parcourir'});let cur=0;
+  const va=(i,e)=>{cur=Math.max(0,Math.min(mois.length-1,i));const m=mois[cur];rep.setAttribute('x1',X(cur));rep.setAttribute('x2',X(cur));[rep,...pt].forEach(p=>p.setAttribute('visibility','visible'));canaux.forEach((c,k)=>{pt[k].setAttribute('cx',X(cur));pt[k].setAttribute('cy',Y(val(m,c)))});montre(e,m.c,canaux.map(c=>[c[1],usd(val(m,c)),c[2]]))};
+  zone.addEventListener('pointermove',e=>{const r=s.getBoundingClientRect();va(Math.round(((e.clientX-r.left)*w/r.width-g)/(w-g-14)*(mois.length-1)),e)});
+  zone.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k){e.preventDefault();va(cur+k,{target:pt[0]})}});
+  for(const v of['pointerleave','blur'])zone.addEventListener(v,()=>{cache();[rep,...pt].forEach(p=>p.setAttribute('visibility','hidden'))});s.append(zone);z.append(s)};
+ const leg=canaux.length>1?canaux.map(c=>[c[1],c[2]]):null;
+ const G1=graphique('mois','Ventes mensuelles','CA en USD, par canal. Les commandes des revendeurs sont groupées en fin de mois.',leg,serie,['Mois',...canaux.map(c=>c[1]+' (USD)')],mois.map(m=>[m.c,...canaux.map(c=>n0(val(m,c)))]));
+ // canal : CA et marge
+ const gc=canaux.map(c=>({c:c[1],coul:c[2],t:somme(x=>f(x)&&x.canal===c[0])})),inf=t=>[['CA',usd(t.ca)],['marge brute',usd(t.marge)],['taux de marge',pct(MES.taux.v(t))]];
+ const G2=graphique('canal','Qui vend, qui gagne ?','CA puis marge brute de chaque canal, en USD, à la même échelle.',null,(z,w)=>{const mx=Math.max(...gc.map(g=>g.t.ca));z.append(el('h3',{},"Chiffre d'affaires"));barres(z,w,gc.map(g=>({c:g.c,v:g.t.ca,coul:g.coul,info:inf(g.t)})),{gauche:92});z.append(el('h3',{style:'margin-top:14px'},'Marge brute'));
+   const neg=Math.min(0,...gc.map(g=>g.t.marge));barres(z,neg<0?w:92+(w-166)*Math.max(...gc.map(g=>g.t.marge))/mx+74,gc.map(g=>({c:g.c,v:g.t.marge,coul:g.coul,info:inf(g.t)})),{gauche:92});const sv2=z.lastChild;if(neg>=0){const L=+sv2.getAttribute('viewBox').split(' ')[2];sv2.style.width=(L/w*100)+'%'}},
+  ['Canal','CA (USD)','Marge (USD)','Taux de marge'],gc.map(g=>[g.c,n0(g.t.ca),n0(g.t.marge),pct(MES.taux.v(g.t))]));
+ // marge par sous-catégorie
+ const sc=[...grouper(f,c=>c.produit)].map(([i,t])=>({c:DIM.produit.m[i].c,t})).sort((x,y)=>Math.abs(y.t.marge)-Math.abs(x.t.marge)),top=sc.slice(0,10).sort((x,y)=>y.t.marge-x.t.marge);
+ const G3=graphique('sc','Où se gagne la marge ?','Marge brute en USD des 10 sous-catégories qui pèsent le plus, en gain ou en perte.',top.some(x=>x.t.marge<0)?[['Gain','var(--pos)'],['Perte','var(--neg)']]:null,(z,w)=>barres(z,w,top.map(x=>({c:x.c,v:x.t.marge,coul:x.t.marge<0?'var(--neg)':'var(--pos)',info:inf(x.t)})),{gauche:162,pas:29}),['Sous-catégorie','CA (USD)','Marge (USD)','Taux de marge'],sc.map(x=>[x.c,n0(x.t.ca),n0(x.t.marge),pct(MES.taux.v(x.t))]));
+ // pays x année
+ const ans=DIM.temps.m.filter(x=>x.l===0&&(FP.temps===''||x.i===+FP.temps)),gp=grouper(f,c=>remonte('lieu',c.lieu,1)*10000+racine('temps',c.temps)),pays=DIM.lieu.m.filter(x=>x.l===1).map(x=>({x,t:somme(c=>f(c)&&dans('lieu',c.lieu,x.i))})).filter(p=>p.t.cells).sort((x,y)=>y.t.ca-x.t.ca);
+ const G4=el('div',{class:'carte'},el('h2',{},'Taux de marge par pays et par année'),el('p',{class:'note'},'Pays classés par CA. Bleu : marge positive ; rouge : vente à perte.'),el('div',{class:'defile'},el('table',{},el('thead',{},el('tr',{},el('th',{},'Pays'),ans.map(x=>el('th',{},x.c)),el('th',{},'Total'))),el('tbody',{},pays.map(p=>el('tr',{},el('td',{},p.x.c),ans.map(x=>celTaux(gp.get(p.x.i*10000+x.i))),celTaux(p.t)))))));
+ // lecture automatique
+ const pertes=[...grouper(f,c=>c.produit*10+c.canal).values()].filter(t=>t.marge<0).reduce((t,x)=>t+x.marge,0),ret=[],n1=[...sc].sort((x,y)=>y.t.ca-x.t.ca)[0],mm=[...gc].sort((x,y)=>y.t.marge-x.t.marge)[0];
+ if(n1)ret.push(`${n1.c} : premier poste de ventes avec ${pct(n1.t.ca/T.ca,0)} du CA, pour un taux de marge de ${pct(MES.taux.v(n1.t))}.`);
+ if(gc.length>1&&T.marge>0)ret.push(mm.t.marge>=T.marge?`${mm.c} : ${pct(mm.t.ca/T.ca,0)} du CA, mais toute la marge. L'autre canal vend à perte sur ce périmètre.`:`${mm.c} : ${pct(mm.t.ca/T.ca,0)} du CA et ${pct(mm.t.marge/T.marge,0)} de la marge.`);
+ if(pertes<0)ret.push(`Les couples sous-catégorie et canal vendus à perte coûtent ${court(-pertes)} USD de marge. L'onglet « Simuler » permet de tester une hausse de prix.`);
+ s.replaceChildren(el('div',{class:'filtres'},opts('temps','Année',x=>x.l===0),opts('canal','Canal',()=>true),selLieu,opts('produit','Catégorie',x=>x.l===0),actifs.length?el('button',{class:'b',onclick:()=>{ORDRE.forEach(d=>FP[d]='');pilotage()}},'Effacer les filtres'):null));
+ if(!T.cells){s.append(el('div',{class:'avis'},'Aucune vente pour cette combinaison de filtres.'));return}
+ s.append(kpis,el('div',{class:'avis'},el('b',{},'À retenir sur ce périmètre'),el('ul',{class:'ret'},ret.map(x=>el('li',{},x)))),el('div',{class:'g'},G1),el('div',{class:'g g2'},G2,G3),el('div',{class:'g'},G4));
+ [G1,G2,G3].forEach(g=>g.maj())}
+const teinte=(v,m)=>v<0?`color-mix(in srgb,var(--neg) ${Math.round(12+38*Math.min(1,-v/m))}%,transparent)`:`color-mix(in srgb,var(--pos) ${Math.round(4+36*Math.min(1,v/m))}%,transparent)`;
+const celTaux=t=>{const v=t?MES.taux.v(t):null;return el('td',{style:v==null?'':'background:'+teinte(v,.45)},pct(v))};
+
+// ---------- 2. Explorer ----------
+const E={lig:'produit',col:'canal',mes:'taux',ch:{},fi:{},jr:[],detail:null,res:null,role:'Lecteurs'};ORDRE.forEach(d=>{E.ch[d]=[];E.fi[d]=[]});
+let CONNECTE=false;
+const DEF={'Drill-down':'descendre vers un niveau plus détaillé','Roll-up':'remonter vers un niveau plus agrégé','Slice':'fixer une seule valeur d\u2019une dimension','Dice':'garder plusieurs valeurs sur une ou plusieurs dimensions','Pivot':'échanger les lignes et les colonnes','Drill-through':'afficher les lignes de vente derrière une cellule','Choix des axes':'changer la dimension ou la mesure analysée'};
+const noter=(op,t)=>{E.jr.unshift([op,t]);E.detail=null;E.res=null;explorer()};
+const axe=d=>{const p=E.ch[d].at(-1);return DIM[d].m.filter(x=>p===undefined?x.l===0&&(!E.fi[d].length||E.fi[d].includes(x.i)):x.p===p)};
+const garde=c=>ORDRE.every(d=>{if(c[d]===undefined)return true;const p=E.ch[d].at(-1);return(!E.fi[d].length||E.fi[d].includes(racine(d,c[d])))&&(p===undefined||dans(d,c[d],p))});
+const ensemble=d=>{const p=E.ch[d].at(-1);return p!==undefined?DIM[d].m[p].u+'.Children':E.fi[d].length?'{'+E.fi[d].map(i=>DIM[d].m[i].u).join(', ')+'}':DIM[d].hierarchie+'.['+DIM[d].niveaux[0]+'].Members'};
+const horsAxe=()=>ORDRE.filter(d=>d!==E.lig&&d!==E.col&&E.fi[d].length);
+function mdx(){const o=horsAxe().map(d=>E.fi[d].length>1?'{'+E.fi[d].map(i=>DIM[d].m[i].u).join(', ')+'}':DIM[d].m[E.fi[d][0]].u);const col=E.col==='mesures'?'{'+Object.values(MES).map(m=>m.u).join(', ')+'}':ensemble(E.col);if(E.col!=='mesures')o.unshift(MES[E.mes].u);
+ return`SELECT NON EMPTY ${col} ON COLUMNS,\n       NON EMPTY ${ensemble(E.lig)} ON ROWS\nFROM [Ventes]`+(o.length?`\nWHERE (${o.join(',\n       ')})`:'')}
+function calcul(){const L=axe(E.lig),mesures=E.col==='mesures',C=mesures?Object.keys(MES):axe(E.col),g=new Map(),nl=L[0]?.l||0,nc=mesures?0:C[0]?.l||0,prod=E.lig==='produit'||E.col==='produit'||E.fi.produit.length>0;
+ const mets=(k,c,n)=>{if(!g.has(k))g.set(k,zero());const t=g.get(k);n?t.n+=c.n:plus(t,c)};
+ for(const[src,n]of[[CEL,false],[CMD,true]]){if(n&&prod)continue;for(const c of src)if(garde(c)){const l=remonte(E.lig,c[E.lig],nl),k=mesures?'*':remonte(E.col,c[E.col],nc);mets(l+'|'+k,c,n);if(!mesures)mets(l+'|*',c,n);mets('*|'+k,c,n);if(!mesures)mets('*|*',c,n)}}
+ return{L:L.filter(x=>g.has(x.i+'|*')),C:mesures?C:C.filter(x=>g.has('*|'+x.i)),g,mesures,prod}}
+const PRESETS=[['Où perd-on de l\u2019argent ?',{lig:'produit',col:'canal',mes:'taux',ch:{produit:'Vélos'}}],['Effet des années sur les canaux',{lig:'temps',col:'canal',mes:'marge'}],['L\u2019Europe, pays par pays',{lig:'lieu',col:'temps',mes:'ca',ch:{lieu:'Europe'}}],['Saisonnalité 2013',{lig:'temps',col:'produit',mes:'ca',fi:{temps:'2013'},ch:{temps:'2013'}}]];
+function explorer(){
+ const s=$('#explorer'),R=calcul(),dimSel=(k,l)=>el('label',{},l,el('select',{'data-k':k,onchange:e=>{const v=e.target.value,o=E[k];if(k!=='mes'){const autre=k==='lig'?'col':'lig';if(v===E[autre])E[autre]=o==='mesures'?ORDRE.find(d=>d!==v):o;ORDRE.forEach(d=>{if(d!==E.lig&&d!==E.col&&d!==v)E.ch[d]=[]})}E[k]=v;noter('Choix des axes',l+' : '+(k==='mes'?MES[v].n:v==='mesures'?'toutes les mesures':DIM[v].nom))}},
+   k==='mes'?Object.entries(MES).map(([i,m])=>el('option',{value:i,selected:E.mes===i},m.n)):[...ORDRE.map(d=>el('option',{value:d,selected:E[k]===d},DIM[d].nom)),k==='col'?el('option',{value:'mesures',selected:E.col==='mesures'},'Toutes les mesures'):null]));
+ const fil=d=>{const c=E.ch[d],t=[el('button',{class:'lien',disabled:!c.length,onclick:()=>{E.ch[d]=[];noter('Roll-up',DIM[d].nom+' : retour au niveau '+DIM[d].niveaux[0])}},'Tout')];c.forEach((i,k)=>t.push(' › ',k<c.length-1?el('button',{class:'lien',onclick:()=>{E.ch[d]=c.slice(0,k+1);noter('Roll-up',DIM[d].nom+' : retour à '+DIM[d].m[i].c)}},DIM[d].m[i].c):el('b',{},DIM[d].m[i].c)));return el('p',{class:'fil'},DIM[d].nom+' : ',t,el('span',{class:'note'},'  niveau '+DIM[d].niveaux[Math.min(c.length?DIM[d].m[c.at(-1)].l+1:0,DIM[d].niveaux.length-1)]))};
+ const tete=(d,x)=>x.l<DIM[d].niveaux.length-1?el('button',{class:'lien',title:'Descendre au niveau '+DIM[d].niveaux[x.l+1],onclick:()=>{E.ch[d]=[...E.ch[d],x.i];noter('Drill-down',x.c+' : niveau '+DIM[d].niveaux[x.l+1])}},x.c):x.c;
+ const cellule=(l,k,cls)=>{const m=MES[R.mesures?k:E.mes],t=R.g.get(l+'|'+(R.mesures?'*':k)),v=t&&(m!==MES.cmd||!R.prod)?m.v(t):null,mx=R.mesures?0:Math.max(1e-9,...R.L.flatMap(a=>R.C.map(b=>{const u=R.g.get(a.i+'|'+b.i);return u?Math.abs(m.v(u)||0):0})));
+   const clic=l!=='*'&&k!=='*'&&t;return el('td',{class:(cls||'')+(clic?' cel':''),tabindex:clic?0:null,title:clic?'Voir le détail (drill-through)':null,style:v!=null&&mx&&l!=='*'&&k!=='*'?'background:'+teinte(v,mx):null,onclick:clic?()=>percer(l,k):null,onkeydown:clic?e=>{if(e.key==='Enter')percer(l,k)}:null},v==null?'–':m.f(v))};
+ const table=el('div',{class:'defile'},el('table',{},el('thead',{},el('tr',{},el('th',{},DIM[E.lig].nom),R.C.map(c=>el('th',{},R.mesures?MES[c].n:tete(E.col,c))),R.mesures?null:el('th',{},'Total'))),el('tbody',{},R.L.map(l=>el('tr',{},el('td',{},tete(E.lig,l)),R.C.map(c=>cellule(l.i,R.mesures?c:c.i)),R.mesures?null:cellule(l.i,'*','tot2')))),el('tfoot',{},el('tr',{},el('td',{},'Total'),R.C.map(c=>cellule('*',R.mesures?c:c.i)),R.mesures?null:cellule('*','*')))));
+ const m=MES[E.mes];let avis=null;
+ if((E.mes==='cmd'||R.mesures)&&R.prod)avis=el('div',{class:'avis'},el('b',{},'Mesure non additive. '),'Une commande contient plusieurs produits : additionner les commandes par produit les compterait plusieurs fois. La page affiche donc « – ». '+(CONNECTE?'Le cube sait faire ce comptage distinct : utilisez « Exécuter dans le cube ».':'Le cube sait faire ce comptage distinct en mode connecté.'));
+ else if(!R.mesures&&/taux|txrem/.test(E.mes)&&R.L.length>1){const vs=R.L.map(l=>m.v(R.g.get(l.i+'|*'))).filter(x=>x!=null),moy=vs.reduce((a,b)=>a+b,0)/vs.length;avis=el('div',{class:'avis'},el('b',{},'Un ratio se recalcule après agrégation. '),`Total correct : ${pct(m.v(R.g.get('*|*')))}. La moyenne simple des lignes donnerait ${pct(moy)}, ce qui est faux car elle ignore le poids de chaque ligne.`)}
+ const filtres=ORDRE.map(d=>el('fieldset',{},el('legend',{},DIM[d].nom+(E.fi[d].length===1?' (slice)':E.fi[d].length?' (dice)':'')),el('div',{class:'puces'},DIM[d].m.filter(x=>x.l===0).map(x=>el('label',{},el('input',{type:'checkbox',checked:E.fi[d].includes(x.i),onchange:e=>{E.fi[d]=e.target.checked?[...E.fi[d],x.i].sort((a,b)=>a-b):E.fi[d].filter(y=>y!==x.i);if(E.ch[d].length&&E.fi[d].length&&!E.fi[d].includes(racine(d,E.ch[d][0])))E.ch[d]=[];const n=E.fi[d].length;noter(n===1?'Slice':n?'Dice':'Roll-up',DIM[d].nom+' : '+(n?E.fi[d].map(i=>DIM[d].m[i].c).join(', '):'filtre retiré'))}}),' '+x.c)))));
+ const q=mdx();
+ s.replaceChildren(el('div',{class:'filtres'},dimSel('lig','Lignes'),dimSel('col','Colonnes'),E.col!=='mesures'?dimSel('mes','Mesure'):null,el('button',{class:'b',disabled:E.col==='mesures',onclick:()=>{[E.lig,E.col]=[E.col,E.lig];noter('Pivot',DIM[E.lig].nom+' en lignes, '+DIM[E.col].nom+' en colonnes')}},'Pivoter'),el('button',{class:'b',onclick:()=>{ORDRE.forEach(d=>{E.ch[d]=[];E.fi[d]=[]});E.jr=[];E.detail=E.res=null;explorer()}},'Recommencer')),
+  el('p',{class:'puces',style:'margin-bottom:14px'},el('span',{class:'note'},'Analyses prêtes : '),PRESETS.map(p=>el('button',{class:'b',onclick:()=>{ORDRE.forEach(d=>{const t=v=>v?[DIM[d].m.find(x=>x.l===0&&x.c===v).i]:[];E.ch[d]=t(p[1].ch?.[d]);E.fi[d]=t(p[1].fi?.[d])});E.lig=p[1].lig;E.col=p[1].col;E.mes=p[1].mes;noter('Choix des axes',p[0])}},p[0]))),
+  el('div',{class:'g gx'},el('div',{},
+   el('div',{class:'carte',style:'margin-bottom:14px'},el('h2',{},R.mesures?'Toutes les mesures':m.n+(/ca|marge|rem/.test(E.mes)&&E.mes!=='txrem'?' (USD)':'')),el('p',{class:'note'},(R.mesures?'':'Mesure '+m.add+'. ')+'Cliquez sur un nom souligné pour descendre d\u2019un niveau, sur une valeur pour voir son détail.'),fil(E.lig),E.col!=='mesures'?fil(E.col):null,R.L.length?table:el('div',{class:'avis'},'Aucune vente pour ces filtres.'),avis),
+   E.detail,
+   el('div',{class:'carte'},el('div',{class:'tete'},el('h2',{},'Requête MDX équivalente'),el('div',{},CONNECTE?el('select',{'aria-label':'Rôle de sécurité',onchange:e=>{E.role=e.target.value}},['Lecteurs','Responsable Europe'].map(r=>el('option',{selected:E.role===r},r))):null,' ',CONNECTE?el('button',{class:'b p',onclick:()=>executer(q,R)},'Exécuter dans le cube'):null)),el('pre',{},q),el('p',{class:'note'},CONNECTE?'Mode connecté : la requête est exécutée en direct dans Analysis Services avec le rôle choisi.':'Mode autonome : les chiffres sont une copie contrôlée du cube. Lancez EXPLORER_LE_CUBE.cmd pour exécuter ces requêtes en direct.'),el('div',{id:'res'},E.res))),
+  el('div',{},el('div',{class:'carte',style:'margin-bottom:14px'},el('h2',{},'Filtres'),el('p',{class:'note'},'Une case : slice. Plusieurs : dice.'),filtres),
+   el('div',{class:'carte'},el('h2',{},'Journal des opérations'),E.jr.length?el('ol',{class:'jr'},E.jr.map(j=>el('li',{},el('b',{},j[0]),j[1],el('div',{class:'note'},DEF[j[0]])))):el('p',{class:'note'},'Chaque clic est nommé ici avec le vocabulaire OLAP.')))))}
+async function appel(q){const r=await fetch('/api/mdx',{method:'POST',headers:{'X-Explorateur':'1','Content-Type':'application/json'},body:JSON.stringify({mdx:q,role:E.role})}),j=await r.json();if(j.erreur)throw Error(j.erreur);if(!r.ok)throw Error('Réponse '+r.status);return j}
+async function executer(q,R){const z=$('#res');z.replaceChildren(el('p',{class:'note'},'Exécution…'));try{const j=await appel(q);let msg='';
+  if(E.role!=='Lecteurs')msg=`Rôle « ${E.role} » : le cube ne renvoie que les clients européens. Les totaux diffèrent donc de la page.`;
+  else{let n=0,ec=0;j.membres.forEach((u,a)=>{const l=R.L.find(x=>x.u===u);j.entetes.forEach((w,b)=>{const c=R.mesures?R.C.find(k=>MES[k].u===w):R.C.find(x=>x.u===w)?.i;if(!l||c===undefined)return;const m=MES[R.mesures?c:E.mes],t=R.g.get(l.i+'|'+(R.mesures?'*':c));if(!t||(m===MES.cmd&&R.prod)||j.valeurs[a][b]==null)return;n++;if(Math.abs((m.v(t)||0)-j.valeurs[a][b])>Math.max(1,Math.abs(j.valeurs[a][b])*1e-6))ec++})});msg=n?(ec?`${ec} valeurs sur ${n} diffèrent : régénérez la page.`:`${n} valeurs comparées : la page et le cube sont identiques.`):'Résultat calculé par le cube, sans équivalent dans la page.'}
+  E.res=el('div',{},el('div',{class:'avis'},msg+` (${j.ms} ms)`),tableau(j.colonnes,j.lignes));z.replaceChildren(E.res)}catch(e){z.replaceChildren(el('div',{class:'avis'},'Le cube a refusé la requête : '+e.message))}}
+function percer(l,k){
+ const lig=DIM[E.lig].m[l],col=E.col==='mesures'?null:DIM[E.col].m[k],multi=horsAxe().some(d=>E.fi[d].length>1);
+ const co=['[Measures].[CA]',lig.u,col?.u,...horsAxe().map(d=>DIM[d].m[E.fi[d][0]].u)].filter(Boolean);
+ const q=`DRILLTHROUGH MAXROWS 25\nSELECT (${co.join(',\n        ')}) ON COLUMNS\nFROM [Ventes]\nRETURN [$Commande].[Commande], [$Date Commande].[Date], [$Produit].[Produit], [$Client].[Client],\n       [$Canal].[Canal], [Ventes].[CA], [Ventes].[Marge Brute]`;
+ const r=CEL.filter(c=>garde(c)&&dans(E.lig,c[E.lig],l)&&(!col||dans(E.col,c[E.col],k))).sort((a,b)=>b.ca-a.ca),z=el('div');
+ const nom=lig.c+(col?' × '+col.c:'');
+ E.jr.unshift(['Drill-through',nom]);E.res=null;
+ E.detail=el('div',{class:'carte',id:'detail',style:'margin-bottom:14px'},el('div',{class:'tete'},el('div',{},el('h2',{},'Détail : '+nom),el('p',{class:'note'},`${n0(r.length)} combinaisons mois, canal, région et sous-catégorie ; les 12 premières par CA.`)),el('button',{class:'b',onclick:()=>{E.detail=null;explorer()}},'Fermer')),
+  tableau(['Mois','Canal','Région','Sous-catégorie','CA (USD)','Marge (USD)'],r.slice(0,12).map(c=>[DIM.temps.m[c.temps].c,DIM.canal.m[c.canal].c,DIM.lieu.m[c.lieu].c,DIM.produit.m[c.produit].c,n0(c.ca),n0(c.marge)])),
+  multi?el('p',{class:'note'},'DRILLTHROUGH vise une seule cellule : gardez un seul membre par filtre pour obtenir la requête.'):[el('pre',{},q),CONNECTE?el('button',{class:'b p',onclick:async()=>{z.replaceChildren(el('p',{class:'note'},'Exécution…'));try{const j=await appel(q);z.replaceChildren(el('p',{class:'note'},`${j.lignes.length} lignes de vente lues dans le cube en ${j.ms} ms (25 au maximum).`),tableau(j.colonnes,j.lignes))}catch(e){z.replaceChildren(el('div',{class:'avis'},'Le cube a refusé la requête : '+e.message))}}},'Lire les lignes de vente'):null,z]);
+ explorer();$('#detail').scrollIntoView({block:'nearest'})}
+
+// ---------- 3. Simuler ----------
+const S={per:'12m',prix:{},vol:0,rem:0},CATS=DIM.produit.m.filter(x=>x.l===0);CATS.forEach(c=>S.prix[c.i]=0);
+const DERN=MOIS.filter(m=>cle(m.u)>=201306&&cle(m.u)<=201405).map(m=>m.i);
+const PER=[['12m','Juin 2013 à mai 2014 (12 derniers mois complets)',c=>DERN.includes(c.temps)],...DIM.temps.m.filter(x=>x.l===0&&/2012|2013/.test(x.c)).map(x=>[x.c,'Année '+x.c,c=>dans('temps',c.temps,x.i)])];
+function simuler(){
+ const s=$('#simuler'),f=PER.find(p=>p[0]===S.per)[2],L=somme(c=>f(c)&&c.canal===LIGNE),base=CATS.map(k=>({k,t:somme(c=>f(c)&&c.canal===REV&&racine('produit',c.produit)===k.i)}));
+ const ap=(b,v)=>{const ca=(b.t.ca+S.rem*b.t.rem)*(1+S.prix[b.k.i]),co=b.t.ca-b.t.marge;return{ca:ca*(1-v),marge:(ca-co)*(1-v)}};
+ const tot=(v)=>base.map(b=>ap(b,v)).reduce((a,b)=>({ca:a.ca+b.ca,marge:a.marge+b.marge}),{ca:0,marge:0});
+ const av={ca:base.reduce((a,b)=>a+b.t.ca,0),marge:base.reduce((a,b)=>a+b.t.marge,0)},n=tot(S.vol),plein=tot(0);
+ const g0=(L.marge+av.marge)/(L.ca+av.ca),g1=(L.marge+n.marge)/(L.ca+n.ca);
+ // perte de volume qui ramène la marge revendeurs à son niveau actuel
+ const gain=plein.marge>av.marge+1,seuil=!gain?null:plein.marge<=0?1:1-av.marge/plein.marge;
+ // hausses uniformes ramenant la marge des revendeurs à 0 % puis à 12 % (le taux ne dépend pas du volume perdu)
+ const cout=av.ca-av.marge,vers=x=>Math.max(0,cout/((1-x)*av.ca)-1),equi=vers(0),cible=vers(.12),fixe=x=>{CATS.forEach(c=>S.prix[c.i]=Math.min(.25,Math.ceil(x*200-1e-9)/200));S.rem=0;simuler()};
+ const cur=(nom,v,max,pas,f,set)=>{const id='c'+nom.replace(/\W/g,''),o=el('output',{for:id},f(v));return el('div',{class:'cur'},el('label',{for:id},nom),o,el('input',{id,type:'range',min:0,max,step:pas,value:v,oninput:e=>{set(+e.target.value);const a=id;simuler();document.getElementById(a)?.focus()}}))};
+ const tu=(l,v,d)=>el('div',{class:'carte'},el('div',{},l),el('div',{style:'font-size:26px;font-weight:600'},v),el('div',{class:'note'},d));
+ const courbe=(z,w)=>{const H=250,g=58,bas=40,pts=[...Array(41)].map((_,i)=>[i/100,tot(i/100).marge]),mn=Math.min(0,av.marge,...pts.map(p=>p[1])),mx=Math.max(0,av.marge,...pts.map(p=>p[1])),ti=echelle(mn,mx||1),X=v=>g+v/.4*(w-g-16),Y=v=>H-bas-(v-ti[0])/(ti.at(-1)-ti[0])*(H-bas-14),q=sv('svg',{viewBox:`0 0 ${w} ${H}`,height:H});
+  ti.forEach(t=>q.append(sv('line',{x1:g,x2:w,y1:Y(t),y2:Y(t),stroke:Math.abs(t)<1e-6?'var(--axe)':'var(--grille)'}),sv('text',{x:g-8,y:Y(t)+4,'text-anchor':'end'},axeV(t))));
+  [0,.1,.2,.3,.4].forEach(v=>q.append(sv('text',{x:X(v),y:H-22,'text-anchor':'middle'},pct(v,0))));q.append(sv('text',{x:(g+w)/2,y:H-4,'text-anchor':'middle'},'Part du volume perdue'));
+  q.append(sv('line',{x1:g,x2:w,y1:Y(av.marge),y2:Y(av.marge),stroke:'var(--encre2)','stroke-width':1.5,'stroke-dasharray':'6 4'}),sv('text',{x:w,y:Y(av.marge)-7,'text-anchor':'end'},'Marge actuelle : '+court(av.marge)));
+  q.append(sv('polyline',{points:pts.map(p=>X(p[0])+','+Y(p[1])).join(' '),fill:'none',stroke:'var(--s2)','stroke-width':2}));
+  q.append(survol(sv('circle',{cx:X(S.vol),cy:Y(n.marge),r:6,fill:'var(--s2)',stroke:'var(--carte)','stroke-width':2}),'Votre scénario',[['volume perdu',pct(S.vol,0)],['marge revendeurs',usd(n.marge)]]));z.append(q)};
+ const G=graphique('sim','Marge des revendeurs selon le volume perdu','En USD, avec les prix et remises choisis à gauche. Le point est votre scénario.',null,courbe,['Volume perdu','Marge revendeurs (USD)'],[0,.05,.1,.15,.2,.25,.3,.35,.4].map(v=>[pct(v,0),n0(tot(v).marge)]));
+ const fin=n.marge-av.marge,touche=CATS.some(c=>S.prix[c.i])||S.rem||S.vol;
+ s.replaceChildren(el('p',{style:'max-width:900px'},'Les revendeurs apportent l\u2019essentiel du CA mais presque aucune marge. Que se passe-t-il si leurs prix augmentent, et combien de volume peut-on perdre avant que ce soit une mauvaise décision ?'),
+  el('div',{class:'g',style:'grid-template-columns:minmax(260px,320px) minmax(0,1fr)'},el('div',{class:'carte'},el('h2',{},'Hypothèses'),el('label',{class:'note'},'Période de référence ',el('select',{style:'width:100%;margin:3px 0 12px;color:var(--encre)',onchange:e=>{S.per=e.target.value;simuler()}},PER.map(p=>el('option',{value:p[0],selected:S.per===p[0]},p[1])))),
+   el('h3',{},'Hausse des prix aux revendeurs'),CATS.map(c=>cur(c.c,S.prix[c.i],.25,.005,x=>'+'+pct(x),v=>S.prix[c.i]=v)),
+   el('h3',{},'Autres effets'),cur('Part des remises supprimée',S.rem,1,.05,x=>pct(x,0),v=>S.rem=v),cur('Volume perdu chez les revendeurs',S.vol,.4,.01,x=>pct(x,0),v=>S.vol=v),
+   el('p',{class:'puces'},el('button',{class:'b p',onclick:()=>fixe(cible)},'Viser 12 % de marge'),equi>0?el('button',{class:'b',onclick:()=>fixe(equi)},'Arrêter la perte'):null,el('button',{class:'b',onclick:()=>{CATS.forEach(c=>S.prix[c.i]=0);S.vol=S.rem=0;simuler()}},'Remettre à zéro'))),
+   el('div',{},el('div',{class:'g',style:'grid-template-columns:repeat(3,1fr)'},tu('Marge brute des revendeurs',court(n.marge)+' USD',`Actuelle : ${court(av.marge)} USD (${fin>=0?'+':''}${axeV(Math.round(fin/1e3)*1e3)})`),tu('Taux de marge de l\u2019entreprise',pct(g1),`Actuel : ${pct(g0)} ; objectif : 12 %`),tu('Perte de volume supportable',!touche||!gain?'–':seuil>=1?'Toute':pct(Math.max(0,seuil)),!gain?'Augmentez un prix ou réduisez les remises':seuil>=1?'La vente actuelle est à perte : tout scénario positif fait mieux':'Au-delà, la marge devient inférieure à l\u2019actuelle')),
+    el('div',{class:'avis'},(equi>0?`Sur cette période, les ventes aux revendeurs se font à perte. Une hausse uniforme d’environ ${pct(equi)} suffit pour revenir à l\u2019équilibre`:'Sur cette période, les ventes aux revendeurs couvrent leur coût')+` ; il faudrait ${pct(cible)} pour atteindre 12 % de marge sur ce canal.`),G)),
+  el('div',{class:'carte'},el('h2',{},'Avant et après, par catégorie'),tableau(['Catégorie','CA actuel','Marge actuelle','Taux actuel','CA simulé','Marge simulée','Taux simulé'],[...base.map(b=>{const x=ap(b,S.vol);return[b.k.c,n0(b.t.ca),n0(b.t.marge),pct(MES.taux.v(b.t)),n0(x.ca),n0(x.marge),pct(x.marge/x.ca)]}),['Total revendeurs',n0(av.ca),n0(av.marge),pct(av.marge/av.ca),n0(n.ca),n0(n.marge),pct(n.marge/n.ca)]]),el('p',{class:'note',style:'margin-top:8px'},'Montants en USD. Limites : le coût unitaire et les ventes en ligne sont supposés inchangés, et la perte de volume est la même pour toutes les catégories. Les données ne permettent pas d\u2019estimer la réaction réelle des revendeurs : ce simulateur compare des scénarios, il ne prévoit pas.')));
+ G.maj()}
+
+// ---------- 4. Fiches ----------
+const FICHES=[
+ ['ca',"Chiffre d'affaires",{Question:'Combien vendons-nous ?',Formule:'Somme des lignes de commande, après remise, hors taxes et hors transport',Source:'SalesOrderDetail, table FactVentes',Grain:'Ligne de commande',Additivité:'Additive sur toutes les dimensions',Objectif:'Suivi par la croissance comparable',Limite:'Mai 2011 et juin 2014 sont incomplets'}],
+ ['croissance','Croissance comparable',{Question:'Progressons-nous par rapport à l\u2019an dernier ?',Formule:'CA des mois comparables ÷ CA des mêmes mois de l\u2019année précédente − 1',Source:'FactVentes et DimDate',Grain:'Mois',Additivité:'Non additive : ratio recalculé',Objectif:'+10 % (hypothèse du projet). Orange à partir de 90 % de l\u2019objectif',Limite:'Un mois est comparable s\u2019il compte au moins 100 commandes et 100 000 USD, ainsi que le même mois un an plus tôt'}],
+ ['marge','Taux de marge brute',{Question:'Que reste-t-il après le coût des produits ?',Formule:'(CA − coût standard des produits) ÷ CA',Source:'FactVentes, historique ProductCostHistory',Grain:'Ligne de commande',Additivité:'Non additive : ratio recalculé',Objectif:'12 % (hypothèse du projet). Orange à partir de 8 %',Limite:'N\u2019inclut ni transport, ni salaires, ni commissions'}],
+ ['ligne','Part des ventes en ligne',{Question:'Le canal direct se développe-t-il ?',Formule:'CA en ligne ÷ CA total',Source:'FactVentes et DimCanal',Grain:'Ligne de commande',Additivité:'Non additive : ratio recalculé',Objectif:'30 % (hypothèse du projet). Orange à partir de 20 %',Limite:'Sans objet si un seul canal est sélectionné'}],
+ ['quota','Atteinte des quotas',{Question:'Les vendeurs tiennent-ils leurs objectifs ?',Formule:'Ventes de la période du quota ÷ quota',Source:'SalesPersonQuotaHistory, table FactQuotas',Grain:'Vendeur et période de quota',Additivité:'Non additive : ratio recalculé',Objectif:'100 % du quota réel AdventureWorks. Orange à partir de 85 %',Limite:'Ne réagit pas aux filtres canal, zone et catégorie : un quota n\u2019a pas ce détail'}]];
+function fiches(){const e=M.etl;$('#fiches').replaceChildren(
+ el('div',{class:'g g2'},FICHES.map(f=>el('div',{class:'carte fiche',id:'f-'+f[0]},el('h2',{},f[1]),el('dl',{},Object.entries(f[2]).flatMap(x=>[el('dt',{},x[0]),el('dd',{},x[1])])))),
+ el('div',{class:'carte'},el('h2',{},'Fraîcheur et qualité'),el('dl',{},[['Dernière vente',e.dernier],['Chargement ETL',`${e.fin}, ${e.secondes} s, ${e.statut}`],['Fichiers lus',n0(e.fichiers)],['Lignes rejetées',n0(e.rejets)],['Cube traité le',M.cube],['Réconciliation',`CA ${n0(M.totaux[0])} USD et ${n0(M.totaux[4])} commandes : totaux de la page contrôlés avec ceux du cube`],['Clients',n0(M.totaux[5])]].flatMap(x=>[el('dt',{},x[0]),el('dd',{},x[1])]))),
+ el('div',{class:'carte'},el('h2',{},'Qui voit quoi ?'),el('dl',{},[['Lecteurs','Lecture de tout le cube'],['Responsable Europe','Lecture limitée aux clients européens'],['Opérateurs','Traitement du cube, sans lecture des données'],['Administrateurs','Contrôle total']].flatMap(x=>[el('dt',{},x[0]),el('dd',{},x[1])])),el('p',{class:'note',style:'margin-top:8px'},'Ces rôles protègent le cube. Cette page contient toutes les zones : ne la donnez pas à une personne limitée à l\u2019Europe.'))))}
+
+// ---------- Navigation ----------
+const ONG=[['pilotage','Piloter',pilotage],['explorer','Explorer',explorer],['simuler','Simuler',simuler],['fiches','Comprendre',fiches]];let actif='pilotage';
+function aller(id){actif=ONG.some(o=>o[0]===id)?id:'pilotage';ONG.forEach(o=>{$('#'+o[0]).hidden=o[0]!==actif;$('#o-'+o[0]).setAttribute('aria-selected',o[0]===actif)});cache();ONG.find(o=>o[0]===actif)[2]();history.replaceState(null,'','#'+actif)}
+$('#onglets').append(...ONG.map(o=>el('button',{role:'tab',id:'o-'+o[0],'aria-controls':o[0],onclick:()=>aller(o[0])},o[1])));
+$('#contexte').textContent=`Retail Sales Analytics, données AdventureWorks. Montants en USD. Ventes de ${MOIS[0].c.toLowerCase()} à ${MOIS.at(-1).c.toLowerCase()}. Cube traité le ${M.cube}.`;
+aller(location.hash.slice(1));
+let att;addEventListener('resize',()=>{clearTimeout(att);att=setTimeout(()=>{if(actif!=='explorer')ONG.find(o=>o[0]===actif)[2]()},150)});
+if(location.protocol==='http:')fetch('/api/etat').then(r=>r.ok&&r.json()).then(j=>{if(j&&j.cube){CONNECTE=true;if(actif==='explorer')explorer()}}).catch(()=>{});
+</script>
+</body>
+</html>

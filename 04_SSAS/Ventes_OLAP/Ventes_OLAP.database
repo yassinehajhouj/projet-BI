@@ -1,0 +1,9 @@
+<Database xmlns="http://schemas.microsoft.com/analysisservices/2003/engine">
+  <ID>Ventes_OLAP</ID>
+  <Name>Ventes_OLAP</Name>
+  <Language>1036</Language>
+  <Collation>French_CI_AS</Collation>
+  <DataSourceImpersonationInfo>
+    <ImpersonationMode>Default</ImpersonationMode>
+  </DataSourceImpersonationInfo>
+</Database>

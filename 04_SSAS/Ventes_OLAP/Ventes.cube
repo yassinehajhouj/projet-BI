@@ -1,0 +1,4203 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Cube xmlns="http://schemas.microsoft.com/analysisservices/2003/engine" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <ID>Ventes</ID>
+  <Name>Ventes</Name>
+  <Language>1036</Language>
+  <Collation>French_CI_AS</Collation>
+  <Translations>
+    <Translation>
+      <Language>1033</Language>
+      <Caption>Sales</Caption>
+    </Translation>
+  </Translations>
+  <Dimensions>
+    <Dimension>
+      <ID>Date Commande</ID>
+      <Name>Date Commande</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Order Date</Caption>
+        </Translation>
+      </Translations>
+      <DimensionID>Date</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Date</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Mois</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Trimestre</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Semestre</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Année</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Nom du Mois</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Jour de Semaine</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Type de Jour</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Calendrier</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension>
+      <ID>Date Expédition</ID>
+      <Name>Date Expédition</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Ship Date</Caption>
+        </Translation>
+      </Translations>
+      <DimensionID>Date</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Date</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Mois</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Trimestre</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Semestre</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Année</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Nom du Mois</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Jour de Semaine</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Type de Jour</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Calendrier</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension>
+      <ID>Client</ID>
+      <Name>Client</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Customer</Caption>
+        </Translation>
+      </Translations>
+      <DimensionID>Client</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Client</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Clé Géographie</AttributeID>
+          <AttributeHierarchyVisible>false</AttributeHierarchyVisible>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Type de Client</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Fidélité</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Segment de Valeur</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Commandes du Client</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension>
+      <ID>Géographie Client</ID>
+      <Name>Géographie Client</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Customer Geography</Caption>
+        </Translation>
+      </Translations>
+      <DimensionID>Géographie Client</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Code Postal</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Ville</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>État</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Région</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Pays</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Zone</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Localisation</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension>
+      <ID>Produit</ID>
+      <Name>Produit</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Product</Caption>
+        </Translation>
+      </Translations>
+      <DimensionID>Produit</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Produit</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Sous-Catégorie</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Catégorie</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Couleur</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Gamme</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Tranche de Prix</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Catalogue</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension>
+      <ID>Vendeur</ID>
+      <Name>Vendeur</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Salesperson</Caption>
+        </Translation>
+      </Translations>
+      <DimensionID>Vendeur</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Vendeur</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Fonction</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Zone Vendeur</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Équipe</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension>
+      <ID>Canal</ID>
+      <Name>Canal</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Channel</Caption>
+        </Translation>
+      </Translations>
+      <DimensionID>Canal</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Canal</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension>
+      <ID>Promotion</ID>
+      <Name>Promotion</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Promotion</Caption>
+        </Translation>
+      </Translations>
+      <DimensionID>Promotion</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Promotion</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Type de Promotion</AttributeID>
+        </Attribute>
+      </Attributes>
+      <Hierarchies>
+        <Hierarchy>
+          <HierarchyID>Offres</HierarchyID>
+        </Hierarchy>
+      </Hierarchies>
+    </Dimension>
+    <Dimension>
+      <ID>Motif Achat</ID>
+      <Name>Motif Achat</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Purchase Reason</Caption>
+        </Translation>
+      </Translations>
+      <DimensionID>Motif Achat</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Motif</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Type de Motif</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+    <Dimension>
+      <ID>Commande</ID>
+      <Name>Commande</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Order</Caption>
+        </Translation>
+      </Translations>
+      <DimensionID>Commande</DimensionID>
+      <Attributes>
+        <Attribute>
+          <AttributeID>Commande</AttributeID>
+        </Attribute>
+        <Attribute>
+          <AttributeID>Taille de Commande</AttributeID>
+        </Attribute>
+      </Attributes>
+    </Dimension>
+  </Dimensions>
+  <CubePermissions>
+    <CubePermission>
+      <ID>CubePermission</ID>
+      <Name>CubePermission</Name>
+      <RoleID>Lecteurs</RoleID>
+      <Read>Allowed</Read>
+      <ReadSourceData>Allowed</ReadSourceData>
+    </CubePermission>
+    <CubePermission>
+      <ID>CubePermission 1</ID>
+      <Name>CubePermission 1</Name>
+      <RoleID>Responsable Europe</RoleID>
+      <Read>Allowed</Read>
+      <ReadSourceData>Allowed</ReadSourceData>
+    </CubePermission>
+  </CubePermissions>
+  <Perspectives>
+    <Perspective>
+      <ID>Direction</ID>
+      <Name>Direction</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Management</Caption>
+        </Translation>
+      </Translations>
+      <Dimensions>
+        <Dimension>
+          <CubeDimensionID>Client</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Client</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Client</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Segment de Valeur</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Commandes du Client</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Fidélité</AttributeID>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Produit</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Sous-Catégorie</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Catégorie</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Gamme</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Produit</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Tranche de Prix</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Couleur</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Catalogue</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Promotion</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Promotion</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Promotion</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Offres</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Date Commande</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Mois</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Trimestre</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Semestre</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Jour</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Nom du Mois</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Jour de Semaine</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Année</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Calendrier</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Géographie Client</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Ville</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>État</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Région</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Code Postal</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Zone</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Pays</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Localisation</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Canal</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Canal</AttributeID>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Motif Achat</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Motif</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Motif</AttributeID>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <MeasureGroups>
+        <MeasureGroup>
+          <MeasureGroupID>Ventes</MeasureGroupID>
+          <Measures>
+            <Measure>
+              <MeasureID>Coût des Ventes</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>CA</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>Remises</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>Quantité</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>Marge Brute</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>Montant Brut</MeasureID>
+            </Measure>
+          </Measures>
+        </MeasureGroup>
+      </MeasureGroups>
+      <Calculations>
+        <Calculation>
+          <Name>[Measures].[Clients Actifs]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Panier Moyen]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[CA Comparable]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Nombre de Commandes]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Taux de Marge]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Taux de Remise]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[CA par Client]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[CA N-1]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[CA En Ligne]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Part En Ligne]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Part du CA]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[CA Revendeurs]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Croissance CA]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[CA Cumulé]</Name>
+          <Type>Member</Type>
+        </Calculation>
+      </Calculations>
+      <Kpis>
+        <Kpi>
+          <KpiID>KPI Ventes</KpiID>
+        </Kpi>
+        <Kpi>
+          <KpiID>KPI Marge</KpiID>
+        </Kpi>
+        <Kpi>
+          <KpiID>KPI Vente en Ligne</KpiID>
+        </Kpi>
+      </Kpis>
+      <Actions>
+        <Action>
+          <ActionID>Détail des ventes</ActionID>
+        </Action>
+      </Actions>
+    </Perspective>
+    <Perspective>
+      <ID>Équipe de Vente</ID>
+      <Name>Équipe de Vente</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Sales Team</Caption>
+        </Translation>
+      </Translations>
+      <Dimensions>
+        <Dimension>
+          <CubeDimensionID>Client</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Client</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Client</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Segment de Valeur</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Commandes du Client</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Fidélité</AttributeID>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Date Expédition</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Mois</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Trimestre</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Semestre</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Jour</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Nom du Mois</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Jour de Semaine</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Année</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Calendrier</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Produit</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Sous-Catégorie</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Catégorie</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Gamme</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Produit</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Tranche de Prix</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Couleur</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Catalogue</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Date Commande</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Mois</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Trimestre</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Semestre</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Jour</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Nom du Mois</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Jour de Semaine</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Année</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Calendrier</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Géographie Client</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Ville</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>État</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Région</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Code Postal</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Zone</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Pays</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Localisation</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Vendeur</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Zone Vendeur</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Vendeur</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Fonction</AttributeID>
+            </Attribute>
+          </Attributes>
+          <Hierarchies>
+            <Hierarchy>
+              <HierarchyID>Équipe</HierarchyID>
+            </Hierarchy>
+          </Hierarchies>
+        </Dimension>
+        <Dimension>
+          <CubeDimensionID>Commande</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Taille de Commande</AttributeID>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Commande</AttributeID>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <MeasureGroups>
+        <MeasureGroup>
+          <MeasureGroupID>Quotas</MeasureGroupID>
+          <Measures>
+            <Measure>
+              <MeasureID>Ventes sur Quota</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>Quota</MeasureID>
+            </Measure>
+          </Measures>
+        </MeasureGroup>
+        <MeasureGroup>
+          <MeasureGroupID>Commandes</MeasureGroupID>
+          <Measures>
+            <Measure>
+              <MeasureID>Taxes</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>Fret</MeasureID>
+            </Measure>
+          </Measures>
+        </MeasureGroup>
+        <MeasureGroup>
+          <MeasureGroupID>Ventes</MeasureGroupID>
+          <Measures>
+            <Measure>
+              <MeasureID>Coût des Ventes</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>CA</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>Remises</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>Quantité</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>Marge Brute</MeasureID>
+            </Measure>
+            <Measure>
+              <MeasureID>Montant Brut</MeasureID>
+            </Measure>
+          </Measures>
+        </MeasureGroup>
+      </MeasureGroups>
+      <Calculations>
+        <Calculation>
+          <Name>[Measures].[Panier Moyen]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Nombre de Commandes]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Taux de Marge]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Taux de Remise]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[CA par Client]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Objectif CA]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Objectif En Ligne]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[CA En Ligne]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Part En Ligne]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Part du CA]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[CA Revendeurs]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Atteinte Quota]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Atteinte Objectif CA]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Objectif Marge]</Name>
+          <Type>Member</Type>
+        </Calculation>
+        <Calculation>
+          <Name>[Measures].[Clients Actifs]</Name>
+          <Type>Member</Type>
+        </Calculation>
+      </Calculations>
+      <Kpis>
+        <Kpi>
+          <KpiID>KPI Quotas Vendeurs</KpiID>
+        </Kpi>
+      </Kpis>
+      <Actions>
+        <Action>
+          <ActionID>Détail des ventes</ActionID>
+        </Action>
+      </Actions>
+    </Perspective>
+  </Perspectives>
+  <MeasureGroups>
+    <MeasureGroup>
+      <ID>Motifs</ID>
+      <Name>Motifs</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Reasons</Caption>
+        </Translation>
+      </Translations>
+      <Measures>
+        <Measure>
+          <ID>Nombre de Motifs</ID>
+          <Name>Nombre de Motifs</Name>
+          <AggregateFunction>Count</AggregateFunction>
+          <DataType>Integer</DataType>
+          <Source>
+            <DataType>Integer</DataType>
+            <Source xsi:type="RowBinding">
+              <TableID>dbo_FactMotifs</TableID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Number of Reasons</Caption>
+            </Translation>
+          </Translations>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <IgnoreUnrelatedDimensions>false</IgnoreUnrelatedDimensions>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Commande</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Commande</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactMotifs</TableID>
+                    <ColumnID>CommandeKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Taille de Commande</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactCommandes</TableID>
+                    <ColumnID>TailleOrdre</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Motif Achat</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Motif</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactMotifs</TableID>
+                    <ColumnID>MotifKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Motif</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>50</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimMotif</TableID>
+                    <ColumnID>TypeMotif</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <ProactiveCaching>
+        <SilenceInterval>-PT1S</SilenceInterval>
+        <Latency>-PT1S</Latency>
+        <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+        <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+        <Source xsi:type="ProactiveCachingInheritedBinding" />
+      </ProactiveCaching>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Ventes</ID>
+      <Name>Ventes</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Sales</Caption>
+        </Translation>
+      </Translations>
+      <Measures>
+        <Measure>
+          <ID>CA</ID>
+          <Name>CA</Name>
+          <DataType>Currency</DataType>
+          <Source>
+            <DataType>Currency</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactVentes</TableID>
+              <ColumnID>MontantVente</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0 "USD"</FormatString>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Sales Amount</Caption>
+            </Translation>
+          </Translations>
+        </Measure>
+        <Measure>
+          <ID>Marge Brute</ID>
+          <Name>Marge Brute</Name>
+          <DataType>Currency</DataType>
+          <Source>
+            <DataType>Currency</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactVentes</TableID>
+              <ColumnID>MontantMarge</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0 "USD"</FormatString>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Gross Margin</Caption>
+            </Translation>
+          </Translations>
+        </Measure>
+        <Measure>
+          <ID>Coût des Ventes</ID>
+          <Name>Coût des Ventes</Name>
+          <DataType>Currency</DataType>
+          <Source>
+            <DataType>Currency</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactVentes</TableID>
+              <ColumnID>MontantCout</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0 "USD"</FormatString>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Cost of Sales</Caption>
+            </Translation>
+          </Translations>
+        </Measure>
+        <Measure>
+          <ID>Montant Brut</ID>
+          <Name>Montant Brut</Name>
+          <DataType>Currency</DataType>
+          <Source>
+            <DataType>Currency</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactVentes</TableID>
+              <ColumnID>MontantBrut</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0 "USD"</FormatString>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Gross Amount</Caption>
+            </Translation>
+          </Translations>
+        </Measure>
+        <Measure>
+          <ID>Remises</ID>
+          <Name>Remises</Name>
+          <DataType>Currency</DataType>
+          <Source>
+            <DataType>Currency</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactVentes</TableID>
+              <ColumnID>MontantRemise</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0 "USD"</FormatString>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Discounts</Caption>
+            </Translation>
+          </Translations>
+        </Measure>
+        <Measure>
+          <ID>Quantité</ID>
+          <Name>Quantité</Name>
+          <DataType>BigInt</DataType>
+          <Source>
+            <DataType>BigInt</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactVentes</TableID>
+              <ColumnID>Quantite</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0</FormatString>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Quantity</Caption>
+            </Translation>
+          </Translations>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Date Commande</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>DateCommandeKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>MoisCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Trimestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TrimestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Semestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>SemestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Année</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>Annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Nom du Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumMois</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Jour de Semaine</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumJourSemaine</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Jour</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>20</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TypeJour</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Date Expédition</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>DateExpeditionKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>MoisCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Trimestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TrimestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Semestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>SemestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Année</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>Annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Nom du Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumMois</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Jour de Semaine</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumJourSemaine</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Jour</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>20</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TypeJour</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Client</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Client</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>ClientKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Clé Géographie</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>GeographieKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Client</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>TypeClient</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Fidélité</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>Fidelite</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Segment de Valeur</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>SegmentOrdre</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Commandes du Client</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>NbCommandes</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Vendeur</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Vendeur</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>VendeurKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Fonction</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>50</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimVendeur</TableID>
+                    <ColumnID>Fonction</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Zone Vendeur</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimVendeur</TableID>
+                    <ColumnID>Zone</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Canal</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Canal</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>CanalKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Commande</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Commande</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>CommandeKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Taille de Commande</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactCommandes</TableID>
+                    <ColumnID>TailleOrdre</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Produit</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Produit</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>ProduitKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Sous-Catégorie</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimProduit</TableID>
+                    <ColumnID>SousCategorieCode</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Catégorie</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>50</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimProduit</TableID>
+                    <ColumnID>CategorieFR</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Couleur</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimProduit</TableID>
+                    <ColumnID>CouleurFR</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Gamme</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimProduit</TableID>
+                    <ColumnID>Gamme</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Tranche de Prix</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimProduit</TableID>
+                    <ColumnID>TranchePrixOrdre</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Promotion</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Promotion</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>PromotionKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Promotion</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>50</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimPromotion</TableID>
+                    <ColumnID>TypePromotion</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="ReferenceMeasureGroupDimension">
+          <CubeDimensionID>Géographie Client</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Code Postal</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>GeographieKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Ville</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>Ville</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>6</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>CodeEtat</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>État</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>6</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>CodeEtat</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Région</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>Region</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Pays</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>Pays</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Zone</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>Zone</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+          <IntermediateCubeDimensionID>Client</IntermediateCubeDimensionID>
+          <IntermediateGranularityAttributeID>Clé Géographie</IntermediateGranularityAttributeID>
+          <Materialization>Regular</Materialization>
+        </Dimension>
+        <Dimension xsi:type="ManyToManyMeasureGroupDimension">
+          <CubeDimensionID>Motif Achat</CubeDimensionID>
+          <MeasureGroupID>Motifs</MeasureGroupID>
+        </Dimension>
+      </Dimensions>
+      <ProactiveCaching>
+        <SilenceInterval>-PT1S</SilenceInterval>
+        <Latency>-PT1S</Latency>
+        <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+        <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+        <Source xsi:type="ProactiveCachingInheritedBinding" />
+      </ProactiveCaching>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Commandes</ID>
+      <Name>Commandes</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Orders</Caption>
+        </Translation>
+      </Translations>
+      <Measures>
+        <Measure>
+          <ID>Fret</ID>
+          <Name>Fret</Name>
+          <DataType>Currency</DataType>
+          <Source>
+            <DataType>Currency</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactCommandes</TableID>
+              <ColumnID>MontantFret</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0 "USD"</FormatString>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Freight</Caption>
+            </Translation>
+          </Translations>
+        </Measure>
+        <Measure>
+          <ID>Taxes</ID>
+          <Name>Taxes</Name>
+          <DataType>Currency</DataType>
+          <Source>
+            <DataType>Currency</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactCommandes</TableID>
+              <ColumnID>MontantTaxes</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0 "USD"</FormatString>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Tax</Caption>
+            </Translation>
+          </Translations>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <IgnoreUnrelatedDimensions>false</IgnoreUnrelatedDimensions>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Date Commande</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactCommandes</TableID>
+                    <ColumnID>DateCommandeKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>MoisCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Trimestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TrimestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Semestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>SemestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Année</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>Annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Nom du Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumMois</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Jour de Semaine</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumJourSemaine</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Jour</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>20</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TypeJour</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Date Expédition</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactCommandes</TableID>
+                    <ColumnID>DateExpeditionKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>MoisCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Trimestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TrimestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Semestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>SemestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Année</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>Annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Nom du Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumMois</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Jour de Semaine</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumJourSemaine</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Jour</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>20</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TypeJour</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Client</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Client</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactCommandes</TableID>
+                    <ColumnID>ClientKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Clé Géographie</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>GeographieKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Client</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>TypeClient</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Fidélité</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>Fidelite</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Segment de Valeur</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>SegmentOrdre</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Commandes du Client</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>NbCommandes</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Vendeur</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Vendeur</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactCommandes</TableID>
+                    <ColumnID>VendeurKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Fonction</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>50</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimVendeur</TableID>
+                    <ColumnID>Fonction</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Zone Vendeur</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimVendeur</TableID>
+                    <ColumnID>Zone</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Canal</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Canal</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactCommandes</TableID>
+                    <ColumnID>CanalKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="DegenerateMeasureGroupDimension">
+          <CubeDimensionID>Commande</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Commande</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactCommandes</TableID>
+                    <ColumnID>CommandeKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Taille de Commande</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactCommandes</TableID>
+                    <ColumnID>TailleOrdre</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="ReferenceMeasureGroupDimension">
+          <CubeDimensionID>Géographie Client</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Code Postal</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>GeographieKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Ville</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>Ville</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>6</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>CodeEtat</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>État</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>6</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>CodeEtat</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Région</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>Region</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Pays</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>Pays</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Zone</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>Zone</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+          <IntermediateCubeDimensionID>Client</IntermediateCubeDimensionID>
+          <IntermediateGranularityAttributeID>Clé Géographie</IntermediateGranularityAttributeID>
+          <Materialization>Regular</Materialization>
+        </Dimension>
+        <Dimension xsi:type="ManyToManyMeasureGroupDimension">
+          <CubeDimensionID>Motif Achat</CubeDimensionID>
+          <MeasureGroupID>Motifs</MeasureGroupID>
+        </Dimension>
+      </Dimensions>
+      <ProactiveCaching>
+        <SilenceInterval>-PT1S</SilenceInterval>
+        <Latency>-PT1S</Latency>
+        <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+        <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+        <Source xsi:type="ProactiveCachingInheritedBinding" />
+      </ProactiveCaching>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Quotas</ID>
+      <Name>Quotas</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Quotas</Caption>
+        </Translation>
+      </Translations>
+      <Measures>
+        <Measure>
+          <ID>Quota</ID>
+          <Name>Quota</Name>
+          <DataType>Currency</DataType>
+          <Source>
+            <DataType>Currency</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactQuotas</TableID>
+              <ColumnID>MontantQuota</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0 "USD"</FormatString>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Sales Quota</Caption>
+            </Translation>
+          </Translations>
+        </Measure>
+        <Measure>
+          <ID>Ventes sur Quota</ID>
+          <Name>Ventes sur Quota</Name>
+          <DataType>Currency</DataType>
+          <Source>
+            <DataType>Currency</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactQuotas</TableID>
+              <ColumnID>VentesPeriode</ColumnID>
+            </Source>
+          </Source>
+          <FormatString>#,##0 "USD"</FormatString>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Sales vs Quota</Caption>
+            </Translation>
+          </Translations>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <IgnoreUnrelatedDimensions>false</IgnoreUnrelatedDimensions>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Date Commande</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactQuotas</TableID>
+                    <ColumnID>DateQuotaKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>MoisCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Trimestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TrimestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Semestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>SemestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Année</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>Annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Nom du Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumMois</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Jour de Semaine</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumJourSemaine</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Jour</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>20</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TypeJour</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Vendeur</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Vendeur</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactQuotas</TableID>
+                    <ColumnID>VendeurKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Fonction</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>50</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimVendeur</TableID>
+                    <ColumnID>Fonction</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Zone Vendeur</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimVendeur</TableID>
+                    <ColumnID>Zone</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+      </Dimensions>
+      <ProactiveCaching>
+        <SilenceInterval>-PT1S</SilenceInterval>
+        <Latency>-PT1S</Latency>
+        <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+        <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+        <Source xsi:type="ProactiveCachingInheritedBinding" />
+      </ProactiveCaching>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Comptage Commandes</ID>
+      <Name>Comptage Commandes</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Order Count</Caption>
+        </Translation>
+      </Translations>
+      <Measures>
+        <Measure>
+          <ID>Commandes Distinctes</ID>
+          <Name>Commandes Distinctes</Name>
+          <AggregateFunction>DistinctCount</AggregateFunction>
+          <DataType>Integer</DataType>
+          <Source>
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactVentes</TableID>
+              <ColumnID>CommandeKey</ColumnID>
+            </Source>
+          </Source>
+          <Visible>false</Visible>
+          <FormatString>#,##0</FormatString>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Distinct Orders</Caption>
+            </Translation>
+          </Translations>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Date Commande</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>DateCommandeKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>MoisCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Trimestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TrimestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Semestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>SemestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Année</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>Annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Nom du Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumMois</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Jour de Semaine</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumJourSemaine</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Jour</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>20</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TypeJour</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Date Expédition</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>DateExpeditionKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>MoisCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Trimestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TrimestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Semestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>SemestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Année</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>Annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Nom du Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumMois</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Jour de Semaine</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumJourSemaine</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Jour</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>20</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TypeJour</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Client</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Client</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>ClientKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Clé Géographie</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>GeographieKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Client</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>TypeClient</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Fidélité</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>Fidelite</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Segment de Valeur</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>SegmentOrdre</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Commandes du Client</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>NbCommandes</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Vendeur</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Vendeur</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>VendeurKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Fonction</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>50</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimVendeur</TableID>
+                    <ColumnID>Fonction</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Zone Vendeur</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimVendeur</TableID>
+                    <ColumnID>Zone</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Canal</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Canal</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>CanalKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Commande</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Commande</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>CommandeKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Taille de Commande</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactCommandes</TableID>
+                    <ColumnID>TailleOrdre</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Produit</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Produit</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>ProduitKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Sous-Catégorie</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimProduit</TableID>
+                    <ColumnID>SousCategorieCode</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Catégorie</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>50</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimProduit</TableID>
+                    <ColumnID>CategorieFR</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Couleur</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimProduit</TableID>
+                    <ColumnID>CouleurFR</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Gamme</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimProduit</TableID>
+                    <ColumnID>Gamme</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Tranche de Prix</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimProduit</TableID>
+                    <ColumnID>TranchePrixOrdre</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Promotion</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Promotion</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>PromotionKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Promotion</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>50</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimPromotion</TableID>
+                    <ColumnID>TypePromotion</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="ReferenceMeasureGroupDimension">
+          <CubeDimensionID>Géographie Client</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Code Postal</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>GeographieKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Ville</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>Ville</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>6</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>CodeEtat</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>État</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>6</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>CodeEtat</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Région</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>Region</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Pays</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>Pays</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Zone</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>Zone</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+          <IntermediateCubeDimensionID>Client</IntermediateCubeDimensionID>
+          <IntermediateGranularityAttributeID>Clé Géographie</IntermediateGranularityAttributeID>
+          <Materialization>Regular</Materialization>
+        </Dimension>
+        <Dimension xsi:type="ManyToManyMeasureGroupDimension">
+          <CubeDimensionID>Motif Achat</CubeDimensionID>
+          <MeasureGroupID>Motifs</MeasureGroupID>
+        </Dimension>
+      </Dimensions>
+      <ProactiveCaching>
+        <SilenceInterval>-PT1S</SilenceInterval>
+        <Latency>-PT1S</Latency>
+        <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+        <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+        <Source xsi:type="ProactiveCachingInheritedBinding" />
+      </ProactiveCaching>
+    </MeasureGroup>
+    <MeasureGroup>
+      <ID>Comptage Clients</ID>
+      <Name>Comptage Clients</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Customer Count</Caption>
+        </Translation>
+      </Translations>
+      <Measures>
+        <Measure>
+          <ID>Clients Distincts</ID>
+          <Name>Clients Distincts</Name>
+          <AggregateFunction>DistinctCount</AggregateFunction>
+          <DataType>Integer</DataType>
+          <Source>
+            <DataType>Integer</DataType>
+            <Source xsi:type="ColumnBinding">
+              <TableID>dbo_FactVentes</TableID>
+              <ColumnID>ClientKey</ColumnID>
+            </Source>
+          </Source>
+          <Visible>false</Visible>
+          <FormatString>#,##0</FormatString>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Distinct Customers</Caption>
+            </Translation>
+          </Translations>
+        </Measure>
+      </Measures>
+      <StorageMode>Molap</StorageMode>
+      <ProcessingMode>Regular</ProcessingMode>
+      <Dimensions>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Date Commande</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>DateCommandeKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>MoisCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Trimestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TrimestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Semestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>SemestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Année</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>Annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Nom du Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumMois</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Jour de Semaine</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumJourSemaine</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Jour</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>20</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TypeJour</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Date Expédition</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Date</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>DateExpeditionKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>MoisCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Trimestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TrimestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Semestre</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>SemestreCle</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Année</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>SmallInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>Annee</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Nom du Mois</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumMois</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Jour de Semaine</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>NumJourSemaine</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Jour</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>20</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimDate</TableID>
+                    <ColumnID>TypeJour</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Client</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Client</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>ClientKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Clé Géographie</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>GeographieKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Client</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>TypeClient</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Fidélité</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>Fidelite</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Segment de Valeur</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>SegmentOrdre</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Commandes du Client</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimClient</TableID>
+                    <ColumnID>NbCommandes</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Vendeur</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Vendeur</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>VendeurKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Fonction</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>50</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimVendeur</TableID>
+                    <ColumnID>Fonction</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Zone Vendeur</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimVendeur</TableID>
+                    <ColumnID>Zone</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Canal</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Canal</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>CanalKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Commande</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Commande</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>CommandeKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Taille de Commande</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactCommandes</TableID>
+                    <ColumnID>TailleOrdre</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Produit</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Produit</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>ProduitKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Sous-Catégorie</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimProduit</TableID>
+                    <ColumnID>SousCategorieCode</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Catégorie</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>50</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimProduit</TableID>
+                    <ColumnID>CategorieFR</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Couleur</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimProduit</TableID>
+                    <ColumnID>CouleurFR</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Gamme</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimProduit</TableID>
+                    <ColumnID>Gamme</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Tranche de Prix</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>UnsignedTinyInt</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimProduit</TableID>
+                    <ColumnID>TranchePrixOrdre</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="RegularMeasureGroupDimension">
+          <CubeDimensionID>Promotion</CubeDimensionID>
+          <Cardinality>One</Cardinality>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Promotion</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_FactVentes</TableID>
+                    <ColumnID>PromotionKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Type de Promotion</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>50</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimPromotion</TableID>
+                    <ColumnID>TypePromotion</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+        </Dimension>
+        <Dimension xsi:type="ReferenceMeasureGroupDimension">
+          <CubeDimensionID>Géographie Client</CubeDimensionID>
+          <Attributes>
+            <Attribute>
+              <AttributeID>Code Postal</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>Integer</DataType>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>GeographieKey</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+              <Type>Granularity</Type>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Ville</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>Ville</ColumnID>
+                  </Source>
+                </KeyColumn>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>6</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>CodeEtat</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>État</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>6</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>CodeEtat</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Région</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>Region</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Pays</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>Pays</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+            <Attribute>
+              <AttributeID>Zone</AttributeID>
+              <KeyColumns>
+                <KeyColumn>
+                  <DataType>WChar</DataType>
+                  <DataSize>30</DataSize>
+                  <Source xsi:type="ColumnBinding">
+                    <TableID>dbo_DimGeographie</TableID>
+                    <ColumnID>Zone</ColumnID>
+                  </Source>
+                </KeyColumn>
+              </KeyColumns>
+            </Attribute>
+          </Attributes>
+          <IntermediateCubeDimensionID>Client</IntermediateCubeDimensionID>
+          <IntermediateGranularityAttributeID>Clé Géographie</IntermediateGranularityAttributeID>
+          <Materialization>Regular</Materialization>
+        </Dimension>
+        <Dimension xsi:type="ManyToManyMeasureGroupDimension">
+          <CubeDimensionID>Motif Achat</CubeDimensionID>
+          <MeasureGroupID>Motifs</MeasureGroupID>
+        </Dimension>
+      </Dimensions>
+      <ProactiveCaching>
+        <SilenceInterval>-PT1S</SilenceInterval>
+        <Latency>-PT1S</Latency>
+        <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+        <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+        <Source xsi:type="ProactiveCachingInheritedBinding" />
+      </ProactiveCaching>
+    </MeasureGroup>
+  </MeasureGroups>
+  <Source>
+    <DataSourceViewID>DSV_Ventes</DataSourceViewID>
+  </Source>
+  <MdxScripts>
+    <MdxScript>
+      <ID>MdxScript</ID>
+      <Name>MdxScript</Name>
+      <Commands>
+        <Command>
+          <Text>/* Script MDX du cube Ventes - onglet Calculs */
+CALCULATE;
+
+/* 1. Ventes et rentabilité */
+CREATE MEMBER CURRENTCUBE.[Measures].[Nombre de Commandes] AS [Measures].[Commandes Distinctes], FORMAT_STRING = '#,##0', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Clients Actifs] AS [Measures].[Clients Distincts], FORMAT_STRING = '#,##0', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux de Marge] AS IIF([Measures].[CA] = 0, NULL, [Measures].[Marge Brute] / [Measures].[CA]), FORMAT_STRING = '0.0%', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Taux de Remise] AS IIF([Measures].[Montant Brut] = 0, NULL, [Measures].[Remises] / [Measures].[Montant Brut]), FORMAT_STRING = '0.0%', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Panier Moyen] AS IIF([Measures].[Nombre de Commandes] = 0, NULL, [Measures].[CA] / [Measures].[Nombre de Commandes]), FORMAT_STRING = '#,##0 "USD"', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA par Client] AS IIF([Measures].[Clients Actifs] = 0, NULL, [Measures].[CA] / [Measures].[Clients Actifs]), FORMAT_STRING = '#,##0 "USD"', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Part du CA] AS IIF(([Measures].[CA], ROOT([Produit])) = 0, NULL, [Measures].[CA] / ([Measures].[CA], ROOT([Produit]))), FORMAT_STRING = '0.0%', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA En Ligne] AS ([Measures].[CA], [Canal].[Canal].&amp;[1]), FORMAT_STRING = '#,##0 "USD"', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA Revendeurs] AS ([Measures].[CA], [Canal].[Canal].&amp;[2]), FORMAT_STRING = '#,##0 "USD"', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Part En Ligne] AS IIF(([Measures].[CA], [Canal].[Canal].[All]) = 0, NULL, [Measures].[CA En Ligne] / ([Measures].[CA], [Canal].[Canal].[All])), FORMAT_STRING = '0.0%', VISIBLE = 1;
+
+/* 2. Analyse temporelle
+   Mois comparables : au moins 100 commandes ET 100 000 $ de ventes, dans le mois et dans le même mois de l'année précédente.
+   Mai 2011 ne contient qu'une journée et juin 2014 presque rien : sans cette règle, les croissances seraient fausses.
+   Le jeu est statique, donc calculé une fois et insensible aux filtres du rapport. */
+CREATE STATIC SET CURRENTCUBE.[Mois Comparables] AS
+  FILTER([Date Commande].[Calendrier].[Mois].Members,
+         [Measures].[Nombre de Commandes] &gt;= 100 AND [Measures].[CA] &gt;= 100000
+         AND ([Measures].[Nombre de Commandes], ParallelPeriod([Date Commande].[Calendrier].[Année], 1, [Date Commande].[Calendrier].CurrentMember)) &gt;= 100
+         AND ([Measures].[CA], ParallelPeriod([Date Commande].[Calendrier].[Année], 1, [Date Commande].[Calendrier].CurrentMember)) &gt;= 100000);
+CREATE MEMBER CURRENTCUBE.[Measures].[CA N-1] AS
+  IIF([Date Commande].[Calendrier].CurrentMember.Level.Ordinal &gt; [Date Commande].[Calendrier].[Mois].Ordinal,
+    IIF(COUNT(INTERSECT({ANCESTOR([Date Commande].[Calendrier].CurrentMember, [Date Commande].[Calendrier].[Mois])}, [Mois Comparables])) = 0, NULL,
+        ([Measures].[CA], ParallelPeriod([Date Commande].[Calendrier].[Année], 1, [Date Commande].[Calendrier].CurrentMember))),
+    SUM(INTERSECT(DESCENDANTS([Date Commande].[Calendrier].CurrentMember, [Date Commande].[Calendrier].[Mois]), [Mois Comparables]),
+        ([Measures].[CA], ParallelPeriod([Date Commande].[Calendrier].[Année], 1, [Date Commande].[Calendrier].CurrentMember)))),
+  FORMAT_STRING = '#,##0 "USD"', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA Comparable] AS
+  IIF([Date Commande].[Calendrier].CurrentMember.Level.Ordinal &gt; [Date Commande].[Calendrier].[Mois].Ordinal,
+    IIF(COUNT(INTERSECT({ANCESTOR([Date Commande].[Calendrier].CurrentMember, [Date Commande].[Calendrier].[Mois])}, [Mois Comparables])) = 0, NULL, [Measures].[CA]),
+    SUM(INTERSECT(DESCENDANTS([Date Commande].[Calendrier].CurrentMember, [Date Commande].[Calendrier].[Mois]), [Mois Comparables]), [Measures].[CA])),
+  FORMAT_STRING = '#,##0 "USD"', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Croissance CA] AS IIF([Measures].[CA N-1] = 0, NULL, [Measures].[CA Comparable] / [Measures].[CA N-1] - 1), FORMAT_STRING = '+0.0%;-0.0%;0.0%', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[CA Cumulé] AS IIF(ISEMPTY([Measures].[CA]), NULL, SUM(PeriodsToDate([Date Commande].[Calendrier].[Année], [Date Commande].[Calendrier].CurrentMember), [Measures].[CA])), FORMAT_STRING = '#,##0 "USD"', VISIBLE = 1;
+
+/* 3. Objectifs. Les quotas des vendeurs viennent d'AdventureWorks ; les trois autres cibles sont des HYPOTHÈSES DU PROJET. */
+CREATE MEMBER CURRENTCUBE.[Measures].[Atteinte Quota] AS IIF([Measures].[Quota] = 0, NULL, [Measures].[Ventes sur Quota] / [Measures].[Quota]), FORMAT_STRING = '0.0%', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Objectif CA] AS IIF([Measures].[CA N-1] = 0, NULL, [Measures].[CA N-1] * 1.10), FORMAT_STRING = '#,##0 "USD"', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Atteinte Objectif CA] AS IIF([Measures].[Objectif CA] = 0, NULL, [Measures].[CA Comparable] / [Measures].[Objectif CA]), FORMAT_STRING = '0.0%', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Objectif Marge] AS 0.12, FORMAT_STRING = '0.0%', VISIBLE = 1;
+CREATE MEMBER CURRENTCUBE.[Measures].[Objectif En Ligne] AS 0.30, FORMAT_STRING = '0.0%', VISIBLE = 1;
+
+/* 4. Jeu nommé (visible dans Excel et le navigateur de cube, pas dans Power BI) */
+CREATE DYNAMIC SET CURRENTCUBE.[Top 10 Produits] AS TOPCOUNT([Produit].[Produit].[Produit].Members, 10, [Measures].[CA]);
+</Text>
+        </Command>
+      </Commands>
+      <CalculationProperties>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[Nombre de Commandes]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Number of Orders</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>1 - Ventes et marge</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[Clients Actifs]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Active Customers</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>1 - Ventes et marge</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[Taux de Marge]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Margin Rate</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>1 - Ventes et marge</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[Taux de Remise]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Discount Rate</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>1 - Ventes et marge</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[Panier Moyen]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Average Order Value</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>1 - Ventes et marge</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[CA par Client]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Sales per Customer</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>1 - Ventes et marge</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[Part du CA]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Sales Share</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>1 - Ventes et marge</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[CA En Ligne]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Online Sales</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>1 - Ventes et marge</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[CA Revendeurs]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Reseller Sales</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>1 - Ventes et marge</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[Part En Ligne]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Online Share</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>1 - Ventes et marge</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[CA N-1]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Prior Year Sales</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>2 - Temps</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[CA Comparable]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Comparable Sales</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>2 - Temps</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[Croissance CA]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Sales Growth</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>2 - Temps</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[CA Cumulé]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Sales YTD</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>2 - Temps</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[Atteinte Quota]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Quota Attainment</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Quotas</AssociatedMeasureGroupID>
+          <DisplayFolder>3 - Objectifs</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[Objectif CA]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Sales Target</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>3 - Objectifs</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[Atteinte Objectif CA]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Sales Target Achievement</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>3 - Objectifs</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[Objectif Marge]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Margin Target</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>3 - Objectifs</DisplayFolder>
+        </CalculationProperty>
+        <CalculationProperty>
+          <CalculationReference>[Measures].[Objectif En Ligne]</CalculationReference>
+          <CalculationType>Member</CalculationType>
+          <Translations>
+            <Translation>
+              <Language>1033</Language>
+              <Caption>Online Target</Caption>
+            </Translation>
+          </Translations>
+          <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+          <DisplayFolder>3 - Objectifs</DisplayFolder>
+        </CalculationProperty>
+      </CalculationProperties>
+    </MdxScript>
+  </MdxScripts>
+  <Kpis>
+    <Kpi>
+      <ID>KPI Ventes</ID>
+      <Name>KPI Ventes</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Sales KPI</Caption>
+        </Translation>
+      </Translations>
+      <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+      <Value>[Measures].[CA Comparable]</Value>
+      <Goal>[Measures].[Objectif CA]</Goal>
+      <Status>CASE WHEN ISEMPTY([Measures].[Atteinte Objectif CA]) THEN NULL WHEN [Measures].[Atteinte Objectif CA] &gt;= 1 THEN 1 WHEN [Measures].[Atteinte Objectif CA] &gt;= 0.9 THEN 0 ELSE -1 END</Status>
+      <Trend>CASE WHEN ISEMPTY([Measures].[Croissance CA]) THEN NULL WHEN [Measures].[Croissance CA] &gt; 0.02 THEN 1 WHEN [Measures].[Croissance CA] &lt; -0.02 THEN -1 ELSE 0 END</Trend>
+      <TrendGraphic>Standard Arrow</TrendGraphic>
+      <StatusGraphic>Traffic Light</StatusGraphic>
+    </Kpi>
+    <Kpi>
+      <ID>KPI Marge</ID>
+      <Name>KPI Marge</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Margin KPI</Caption>
+        </Translation>
+      </Translations>
+      <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+      <Value>[Measures].[Taux de Marge]</Value>
+      <Goal>[Measures].[Objectif Marge]</Goal>
+      <Status>CASE WHEN ISEMPTY([Measures].[Taux de Marge]) THEN NULL WHEN [Measures].[Taux de Marge] &gt;= 0.12 THEN 1 WHEN [Measures].[Taux de Marge] &gt;= 0.08 THEN 0 ELSE -1 END</Status>
+      <Trend>CASE WHEN ISEMPTY([Measures].[Taux de Marge]) OR ISEMPTY(([Measures].[Taux de Marge], ParallelPeriod([Date Commande].[Calendrier].[Année], 1, [Date Commande].[Calendrier].CurrentMember))) THEN NULL WHEN [Measures].[Taux de Marge] &gt; 1.01 * ([Measures].[Taux de Marge], ParallelPeriod([Date Commande].[Calendrier].[Année], 1, [Date Commande].[Calendrier].CurrentMember)) THEN 1 WHEN [Measures].[Taux de Marge] &lt; 0.99 * ([Measures].[Taux de Marge], ParallelPeriod([Date Commande].[Calendrier].[Année], 1, [Date Commande].[Calendrier].CurrentMember)) THEN -1 ELSE 0 END</Trend>
+      <TrendGraphic>Standard Arrow</TrendGraphic>
+      <StatusGraphic>Traffic Light</StatusGraphic>
+    </Kpi>
+    <Kpi>
+      <ID>KPI Vente en Ligne</ID>
+      <Name>KPI Vente en Ligne</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Online Sales KPI</Caption>
+        </Translation>
+      </Translations>
+      <AssociatedMeasureGroupID>Ventes</AssociatedMeasureGroupID>
+      <Value>[Measures].[Part En Ligne]</Value>
+      <Goal>[Measures].[Objectif En Ligne]</Goal>
+      <Status>CASE WHEN ISEMPTY([Measures].[Part En Ligne]) THEN NULL WHEN [Measures].[Part En Ligne] &gt;= 0.30 THEN 1 WHEN [Measures].[Part En Ligne] &gt;= 0.20 THEN 0 ELSE -1 END</Status>
+      <Trend>CASE WHEN ISEMPTY([Measures].[Part En Ligne]) OR ISEMPTY(([Measures].[Part En Ligne], ParallelPeriod([Date Commande].[Calendrier].[Année], 1, [Date Commande].[Calendrier].CurrentMember))) THEN NULL WHEN [Measures].[Part En Ligne] &gt; 1.01 * ([Measures].[Part En Ligne], ParallelPeriod([Date Commande].[Calendrier].[Année], 1, [Date Commande].[Calendrier].CurrentMember)) THEN 1 WHEN [Measures].[Part En Ligne] &lt; 0.99 * ([Measures].[Part En Ligne], ParallelPeriod([Date Commande].[Calendrier].[Année], 1, [Date Commande].[Calendrier].CurrentMember)) THEN -1 ELSE 0 END</Trend>
+      <TrendGraphic>Standard Arrow</TrendGraphic>
+      <StatusGraphic>Traffic Light</StatusGraphic>
+    </Kpi>
+    <Kpi>
+      <ID>KPI Quotas Vendeurs</ID>
+      <Name>KPI Quotas Vendeurs</Name>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Sales Quota KPI</Caption>
+        </Translation>
+      </Translations>
+      <AssociatedMeasureGroupID>Quotas</AssociatedMeasureGroupID>
+      <Value>[Measures].[Ventes sur Quota]</Value>
+      <Goal>[Measures].[Quota]</Goal>
+      <Status>CASE WHEN ISEMPTY([Measures].[Atteinte Quota]) THEN NULL WHEN [Measures].[Atteinte Quota] &gt;= 1 THEN 1 WHEN [Measures].[Atteinte Quota] &gt;= 0.85 THEN 0 ELSE -1 END</Status>
+      <Trend>CASE WHEN ISEMPTY([Measures].[Atteinte Quota]) OR ISEMPTY(([Measures].[Atteinte Quota], ParallelPeriod([Date Commande].[Calendrier].[Année], 1, [Date Commande].[Calendrier].CurrentMember))) THEN NULL WHEN [Measures].[Atteinte Quota] &gt; 1.01 * ([Measures].[Atteinte Quota], ParallelPeriod([Date Commande].[Calendrier].[Année], 1, [Date Commande].[Calendrier].CurrentMember)) THEN 1 WHEN [Measures].[Atteinte Quota] &lt; 0.99 * ([Measures].[Atteinte Quota], ParallelPeriod([Date Commande].[Calendrier].[Année], 1, [Date Commande].[Calendrier].CurrentMember)) THEN -1 ELSE 0 END</Trend>
+      <TrendGraphic>Standard Arrow</TrendGraphic>
+      <StatusGraphic>Traffic Light</StatusGraphic>
+    </Kpi>
+  </Kpis>
+  <Actions>
+    <Action xsi:type="StandardAction">
+      <ID>Voir sur la carte</ID>
+      <Name>Voir sur la carte</Name>
+      <Caption>"Voir " + [Géographie Client].[État].CurrentMember.Member_Caption + " sur la carte"</Caption>
+      <CaptionIsMdx>true</CaptionIsMdx>
+      <TargetType>AttributeMembers</TargetType>
+      <Target>[Géographie Client].[État]</Target>
+      <Type>Url</Type>
+      <Expression>"https://www.google.com/maps/search/" + [Géographie Client].[État].CurrentMember.Member_Caption + ",+" + [Géographie Client].[Pays].CurrentMember.Member_Caption</Expression>
+    </Action>
+    <Action xsi:type="DrillThroughAction">
+      <ID>Détail des ventes</ID>
+      <Name>Détail des ventes</Name>
+      <Caption>Détail des ventes</Caption>
+      <Translations>
+        <Translation>
+          <Language>1033</Language>
+          <Caption>Sales details</Caption>
+        </Translation>
+      </Translations>
+      <TargetType>Cells</TargetType>
+      <Target>MeasureGroupMeasures("Ventes")</Target>
+      <Type>DrillThrough</Type>
+      <Default>true</Default>
+      <Columns>
+        <Column xsi:type="CubeAttributeBinding">
+          <CubeID>Ventes</CubeID>
+          <CubeDimensionID>Commande</CubeDimensionID>
+          <AttributeID>Commande</AttributeID>
+          <Type>All</Type>
+        </Column>
+        <Column xsi:type="CubeAttributeBinding">
+          <CubeID>Ventes</CubeID>
+          <CubeDimensionID>Date Commande</CubeDimensionID>
+          <AttributeID>Date</AttributeID>
+          <Type>All</Type>
+        </Column>
+        <Column xsi:type="CubeAttributeBinding">
+          <CubeID>Ventes</CubeID>
+          <CubeDimensionID>Produit</CubeDimensionID>
+          <AttributeID>Produit</AttributeID>
+          <Type>All</Type>
+        </Column>
+        <Column xsi:type="CubeAttributeBinding">
+          <CubeID>Ventes</CubeID>
+          <CubeDimensionID>Client</CubeDimensionID>
+          <AttributeID>Client</AttributeID>
+          <Type>All</Type>
+        </Column>
+        <Column xsi:type="CubeAttributeBinding">
+          <CubeID>Ventes</CubeID>
+          <CubeDimensionID>Géographie Client</CubeDimensionID>
+          <AttributeID>État</AttributeID>
+          <Type>All</Type>
+        </Column>
+        <Column xsi:type="CubeAttributeBinding">
+          <CubeID>Ventes</CubeID>
+          <CubeDimensionID>Canal</CubeDimensionID>
+          <AttributeID>Canal</AttributeID>
+          <Type>All</Type>
+        </Column>
+        <Column xsi:type="MeasureBinding">
+          <MeasureID>CA</MeasureID>
+        </Column>
+        <Column xsi:type="MeasureBinding">
+          <MeasureID>Marge Brute</MeasureID>
+        </Column>
+      </Columns>
+      <MaximumRows>1000</MaximumRows>
+    </Action>
+  </Actions>
+  <ProactiveCaching>
+    <SilenceInterval>-PT1S</SilenceInterval>
+    <Latency>-PT1S</Latency>
+    <SilenceOverrideInterval>-PT1S</SilenceOverrideInterval>
+    <ForceRebuildInterval>-PT1S</ForceRebuildInterval>
+    <Source xsi:type="ProactiveCachingInheritedBinding" />
+  </ProactiveCaching>
+</Cube>
